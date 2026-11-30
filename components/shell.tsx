@@ -143,7 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div data-tour="header-actions" className="ml-auto flex items-center gap-2">
                 <button
                   onClick={tour.start}
-                  className="hidden h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600 md:inline-flex dark:border-white/10 dark:text-slate-300 dark:hover:border-sky-400/40 dark:hover:text-sky-200"
+                  className="hidden h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600 md:inline-flex dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-sky-400/40 dark:hover:bg-white/[0.08] dark:hover:text-sky-200"
                   title="Recorrido guiado por el sistema"
                 >
                   <CircleHelp className="h-4 w-4" />
