@@ -94,6 +94,13 @@ h3 {
     font-weight: 700;
   }
 
+  /* `html.urban-light .text-white` (mas abajo) pinta de navy todo text-white con
+     !important; sobre el azul del boton el texto quedaba ilegible. El selector
+     tiene un elemento mas para ganarle en especificidad. */
+  html .login-card a.urban-button {
+    color: #ffffff !important;
+  }
+
   .login-card .urban-button:hover {
     background-color: var(--brand-deep);
   }
