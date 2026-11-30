@@ -10,9 +10,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * un bucket público, así el link de descarga es directo.
  */
 
-const BUCKET = process.env.SUPABASE_HEARINGS_BUCKET ?? "audiencias";
+const BUCKET = process.env.SUPABASE_HEARINGS_BUCKET || "audiencias";
 /** Bucket de los PDFs aportados a la Fabrica de Normas. Separado del de audiencias. */
-const NORMS_BUCKET = process.env.SUPABASE_NORMS_BUCKET ?? "normas";
+const NORMS_BUCKET = process.env.SUPABASE_NORMS_BUCKET || "normas";
 
 /** True si hay URL + alguna key para operar el storage. */
 export function hasSupabaseStorage(): boolean {
@@ -24,7 +24,7 @@ export function hasSupabaseStorage(): boolean {
 
 function client(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new Error("Supabase Storage no está configurado");
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
@@ -167,7 +167,7 @@ export async function removeNormDocument(storagePath: string): Promise<void> {
  * alfabetico sea el cronologico.
  */
 
-const AUDIO_BUCKET = process.env.SUPABASE_HEARING_AUDIO_BUCKET ?? "audiencias-audio";
+const AUDIO_BUCKET = process.env.SUPABASE_HEARING_AUDIO_BUCKET || "audiencias-audio";
 /**
  * Tope por objeto del bucket. Un tramo pesa ~1,2 MB, pero aca tambien vive el
  * MP3 UNIDO de la audiencia entera (~44 MB por hora y media a 64 kbps): el
@@ -333,7 +333,7 @@ export async function removeHearingAudioFolder(meetingId: string): Promise<void>
  * mano si alguna extracción nunca se confirmó.
  */
 
-const CHAT_BUCKET = process.env.SUPABASE_CHAT_BUCKET ?? "adjuntos-chat";
+const CHAT_BUCKET = process.env.SUPABASE_CHAT_BUCKET || "adjuntos-chat";
 
 let chatBucketReady: Promise<void> | null = null;
 

@@ -31,11 +31,11 @@ import { prisma } from "@/lib/db/prisma";
  * role key y el guard es lo que evita que termine en un bundle de cliente.
  * Son diez lineas duplicadas a cambio de no aflojar esa proteccion.
  */
-const BUCKET = process.env.SUPABASE_HEARING_AUDIO_BUCKET ?? "audiencias-audio";
+const BUCKET = process.env.SUPABASE_HEARING_AUDIO_BUCKET || "audiencias-audio";
 
 function storage() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new Error("Falta configurar Supabase (NEXT_PUBLIC_SUPABASE_URL y la key) en .env.local");
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }).storage.from(BUCKET);
 }
