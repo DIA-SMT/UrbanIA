@@ -10,6 +10,7 @@ import { Brand } from "@/components/brand";
 import { GuidedTour, useGuidedTour } from "@/components/help/guided-tour";
 import { shellTourSteps } from "@/components/help/internal-tour-content";
 import { sidebarSections } from "@/lib/data";
+import { cerrarSesion } from "@/lib/auth/cerrar-sesion";
 
 type ThemeMode = "dark" | "light";
 
@@ -192,12 +193,8 @@ function UserMenu({ user, loaded }: { user: SessionUser | null; loaded: boolean 
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, [open]);
 
-  async function logout() {
-    try {
-      await fetch("/api/auth?action=logout", { method: "POST" });
-    } finally {
-      window.location.href = "/";
-    }
+  function logout() {
+    void cerrarSesion();
   }
 
   if (!loaded) {
