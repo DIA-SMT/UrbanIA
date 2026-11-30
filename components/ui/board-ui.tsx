@@ -18,7 +18,7 @@ import type { LucideIcon } from "lucide-react";
  */
 export function MetricStrip({ items }: { items: { label: string; value: string | number; tone?: "default" | "warn" }[] }) {
   return (
-    <dl className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-white/8 bg-white/[0.02] px-4 py-3">
+    <dl className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3">
       {items.map((item) => (
         <div key={item.label} className="flex items-baseline gap-2">
           <dd className={`text-lg font-bold tabular-nums ${item.tone === "warn" ? "text-amber-200" : "text-white"}`}>
@@ -34,8 +34,8 @@ export function MetricStrip({ items }: { items: { label: string; value: string |
 export function SectionTitle({ icon: Icon, children, action }: { icon?: LucideIcon; children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="inline-flex items-center gap-2 text-sm font-bold text-slate-200">
-        {Icon ? <Icon className="h-4 w-4 text-[#1f89f6]" /> : null}
+      <h2 className="inline-flex items-center gap-2 font-display text-[15px] font-bold text-slate-200">
+        {Icon ? <Icon className="h-4 w-4 text-[#0166ff]" /> : null}
         {children}
       </h2>
       {action}
@@ -48,7 +48,7 @@ export function FilterChip({ active, onClick, children }: { active: boolean; onC
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+      className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
         active
           ? "border-sky-300/40 bg-sky-300/10 text-sky-100"
           : "border-white/8 bg-white/[0.02] text-slate-400 hover:border-white/15 hover:text-slate-200"
@@ -71,7 +71,7 @@ export function FilterGroup({ label, children }: { label: string; children: Reac
 
 /** Barra que agrupa varios FilterGroup en una sola banda compacta. */
 export function FilterBar({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md border border-white/8 bg-white/[0.02] px-3 py-2.5">{children}</div>;
+  return <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-white/8 bg-white/[0.02] px-4 py-2.5">{children}</div>;
 }
 
 /**

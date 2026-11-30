@@ -328,7 +328,7 @@ export function LiveSession({
               {saving ? "Guardando…" : saveError ? <span className="text-amber-200">Sin guardar</span> : savedLabel}
             </span>
           </p>
-          <h1 className="mt-1 truncate text-2xl font-black leading-tight text-white">{title}</h1>
+          <h1 className="mt-1 truncate text-2xl font-extrabold leading-tight text-white">{title}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <TourButton onClick={tour.start} />

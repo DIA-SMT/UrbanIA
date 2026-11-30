@@ -47,7 +47,7 @@ export function ReformsBoard({
                 <Factory className="h-4 w-4" />
                 Fábrica de Normas
               </div>
-              <h1 className="max-w-3xl text-3xl font-black leading-tight text-white md:text-4xl">Códigos nuevos en construcción</h1>
+              <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-4xl">Códigos nuevos en construcción</h1>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
                 El código de planeamiento nuevo se redacta norma por norma, consultando el CPU 2014: cada artículo se ancla al texto viejo, la IA detecta conflictos y el equipo redacta la versión final.
               </p>
@@ -56,7 +56,7 @@ export function ReformsBoard({
               <button
                 type="button"
                 onClick={() => setCreating(true)}
-                className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-3 text-sm font-bold text-white"
+                className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-3 text-sm font-bold text-white"
               >
                 <Plus className="h-4 w-4" />
                 Nuevo código
@@ -103,7 +103,7 @@ export function ReformsBoard({
                 <button
                   type="button"
                   onClick={() => setCreating(true)}
-                  className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
+                  className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
                 >
                   <Plus className="h-4 w-4" />
                   Nuevo código
@@ -133,7 +133,7 @@ function ReformCard({ reform }: { reform: ReformListItem }) {
       {reform.description ? <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-400">{reform.description}</p> : null}
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/8 pt-3 text-xs text-slate-400">
         <span className="inline-flex items-center gap-1.5">
-          <FileStack className="h-3.5 w-3.5 text-[#1f89f6]" />
+          <FileStack className="h-3.5 w-3.5 text-[#0166ff]" />
           {reform.normCount} {reform.normCount === 1 ? "norma" : "normas"}
         </span>
         {reform.conflictCount ? (
@@ -148,7 +148,7 @@ function ReformCard({ reform }: { reform: ReformListItem }) {
       </div>
       <Link
         href={`/normas/${reform.id}`}
-        className="urban-button mt-4 inline-flex items-center justify-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
+        className="urban-button mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
       >
         Abrir
         <ArrowRight className="h-4 w-4" />
@@ -221,7 +221,7 @@ function CreateReformModal({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={create}
               disabled={saving || !title.trim()}
-              className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+              className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
               Crear código

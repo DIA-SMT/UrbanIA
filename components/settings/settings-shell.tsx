@@ -23,7 +23,7 @@ export function SettingsShell({ children }: { children: React.ReactNode }) {
     <div>
       <div className="mb-5">
         <p className="eyebrow">Administración del sistema</p>
-        <h1 className="mt-2 text-3xl font-black tracking-[-0.035em] text-slate-950 dark:text-white">Configuración</h1>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.015em] text-slate-950 dark:text-white">Configuración</h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Usuarios, roles, permisos y auditoría de UrbanIA. Las identidades pertenecen a Cidituc; acá se administra qué puede hacer cada cuenta.
         </p>
@@ -37,7 +37,7 @@ export function SettingsShell({ children }: { children: React.ReactNode }) {
         Envolviendo se ven las ocho a la vez, que es lo que se espera de la
         navegación de un módulo: son pocas y fijas, no una lista que crece.
       */}
-      <nav data-tour="config-nav" aria-label="Secciones de configuración" className="mb-6 flex flex-wrap gap-1 rounded-2xl border border-slate-200/80 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d1b2a]">
+      <nav data-tour="config-nav" aria-label="Secciones de configuración" className="mb-6 flex flex-wrap gap-1 rounded-2xl border border-slate-200/80 bg-white p-1.5 dark:border-white/10 dark:bg-[#0b2549]">
         {sections.map((section) => {
           const Icon = section.icon;
           const active = pathname === section.href || pathname.startsWith(`${section.href}/`);

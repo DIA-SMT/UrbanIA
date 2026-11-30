@@ -30,10 +30,10 @@ export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
   const errorMessage = initialError ? errorMessages[initialError] ?? "No pudimos completar el acceso. Intentá nuevamente." : null;
 
   return (
-    <main className="min-h-screen bg-[#eff7fb] px-4 py-6 text-slate-950">
+    <main className="min-h-screen bg-[radial-gradient(circle_at_88%_10%,rgba(45,176,255,0.22),transparent_42%),linear-gradient(165deg,#ffffff_0%,#eef5ff_55%,#d9eaff_100%)] px-4 py-6 text-slate-950">
       <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-md items-center justify-center">
-        <section className="w-full rounded-xl border border-slate-200 bg-white p-6 shadow-[0_18px_46px_rgba(15,23,42,0.08)]">
-          <Link href="/" className="mb-8 inline-flex items-center gap-2 rounded-md px-2 py-2 text-sm font-bold text-sky-800 transition hover:bg-sky-50">
+        <section className="login-card w-full rounded-[22px] border border-slate-200 border-t-[5px] border-t-[#f4dc00] bg-white p-6 shadow-[0_20px_50px_rgba(9,35,76,0.10)] sm:p-8">
+          <Link href="/" className="mb-8 -ml-2 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-bold text-sky-600 transition hover:bg-sky-50">
             <ArrowLeft className="h-4 w-4" />
             Volver al portal
           </Link>
@@ -48,38 +48,38 @@ export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
               className="h-12 w-12 object-contain"
             />
             <div>
-              <p className="flex items-center gap-2 text-xl font-black leading-none text-slate-950">
+              <p className="flex items-center gap-2 font-display text-xl font-bold leading-none text-slate-950">
                 UrbanIA
-                <span className="rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] text-amber-700">
+                <span className="rounded-full border border-[#f2e4a0] bg-[#fff7d1] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-amber-700">
                   Beta
                 </span>
               </p>
-              <p className="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-sky-700">Acceso municipal</p>
+              <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-600">Acceso municipal</p>
             </div>
           </div>
 
           {/* El aviso de beta va ANTES del boton, no en el pie ni en otra
               pantalla: este es el momento en que alguien entrega su DNI, y tiene
               que saber a que antes de hacerlo. */}
-          <div className="mb-6 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
-            <p className="font-black">UrbanIA está en versión beta</p>
+          <div className="mb-6 rounded-xl border border-[#f2e4a0] bg-[#fff7d1] px-4 py-3 text-xs leading-5 text-amber-900">
+            <p className="font-bold">UrbanIA está en versión beta</p>
             <p className="mt-1">
               Es una plataforma en construcción: puede tener errores, estar fuera de servicio sin aviso y cambiar
               mientras avanza. Presentar un aporte acá no inicia un trámite ni un expediente.
             </p>
           </div>
 
-          <div className="mb-6 inline-flex items-center gap-2 rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-black uppercase tracking-[0.14em] text-sky-800">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-sky-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-sky-600">
             <ShieldCheck className="h-4 w-4" />
             Identidad verificada
           </div>
-          <h1 className="text-2xl font-black leading-tight text-slate-950">Ingresar con Cidituc</h1>
+          <h1 className="font-display text-[26px] font-bold leading-tight text-slate-950">Ingresar con Cidituc</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             Usá tu cuenta de Ciudad Digital. En tu primer ingreso UrbanIA crea automáticamente tu cuenta ciudadana; no necesitás registrarte ni elegir otra contraseña.
           </p>
 
           {errorMessage ? (
-            <div role="alert" className="mt-5 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold leading-5 text-amber-900">
+            <div role="alert" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold leading-5 text-amber-900">
               {errorMessage}
             </div>
           ) : null}
@@ -96,7 +96,7 @@ export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
               Ingresar con Cidituc
             </a>
           ) : (
-            <div className="mt-6 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600">
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-600">
               El acceso con Cidituc está temporalmente deshabilitado.
             </div>
           )}
@@ -113,7 +113,7 @@ export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
             Lo correcto seria que el boton vuelva en el Derivador; esto es lo que
             se puede resolver desde este repositorio mientras tanto.
           */}
-          <p className="mt-5 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs leading-5 text-slate-600">
+          <p className="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs leading-5 text-slate-600">
             ¿Todavía no tenés cuenta de Ciudadano Digital?{" "}
             <a
               href="https://ciudaddigital.smt.gob.ar/#/registro"

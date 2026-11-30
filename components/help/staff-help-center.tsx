@@ -13,7 +13,7 @@ export function StaffHelpCenter() {
     <div className="space-y-6">
       <header>
         <p className="eyebrow">Centro de ayuda</p>
-        <h1 className="mt-1 text-2xl font-black leading-tight text-slate-900 dark:text-white md:text-3xl">
+        <h1 className="mt-1 text-2xl font-extrabold leading-tight text-slate-900 dark:text-white md:text-3xl">
           Manual del equipo municipal
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-300">

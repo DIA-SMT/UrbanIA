@@ -81,7 +81,7 @@ export function UserProfile({ profile, grantedPermissions }: { profile: ProfileD
             // eslint-disable-next-line @next/next/no-img-element -- avatar externo de origen variable
             <img src={profile.avatarUrl} alt="" className="h-16 w-16 rounded-2xl object-cover" />
           ) : (
-            <span aria-hidden className="grid h-16 w-16 place-items-center rounded-2xl bg-[#1f89f6]/10 text-xl font-black text-[#1f89f6] dark:bg-sky-400/15 dark:text-sky-200">
+            <span aria-hidden className="grid h-16 w-16 place-items-center rounded-2xl bg-[#0166ff]/10 text-xl font-black text-[#0166ff] dark:bg-sky-400/15 dark:text-sky-200">
               {initials(profile)}
             </span>
           )}
@@ -102,7 +102,7 @@ export function UserProfile({ profile, grantedPermissions }: { profile: ProfileD
         </dl>
       </section>
 
-      <div role="tablist" aria-label="Secciones del perfil" className="mt-5 flex gap-1 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-1.5 dark:border-white/10 dark:bg-[#0d1b2a]">
+      <div role="tablist" aria-label="Secciones del perfil" className="mt-5 flex gap-1 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-1.5 dark:border-white/10 dark:bg-[#0b2549]">
         {TABS.map((candidate) => (
           <button
             key={candidate.id}
@@ -270,7 +270,7 @@ function ActivityTab({ profile }: { profile: ProfileData }) {
           const Icon = stat.icon;
           return (
             <div key={stat.label} className="surface-panel p-4">
-              <Icon className="h-4 w-4 text-[#1f89f6]" aria-hidden />
+              <Icon className="h-4 w-4 text-[#0166ff]" aria-hidden />
               <p className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white">{stat.value}</p>
               <p className="text-xs font-bold text-slate-400 dark:text-slate-500">{stat.label}</p>
             </div>

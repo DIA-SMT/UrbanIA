@@ -104,7 +104,7 @@ export function ContributionForm() {
           <UserRound className="h-3.5 w-3.5" />
           Registro ciudadano
         </div>
-        <h1 className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem] ${isLight ? "text-slate-900" : "text-white"}`}>
+        <h1 className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem] ${isLight ? "text-slate-900" : "text-white"}`}>
           Deja tu aporte para mejorar la ciudad
         </h1>
         <p className={`mt-4 max-w-2xl text-sm leading-7 ${isLight ? "text-slate-600" : "text-slate-400"}`}>
@@ -167,12 +167,12 @@ export function ContributionForm() {
 
                 <label className="block">
                   <span className={labelClass(isLight)}>Adjuntar documento (opcional)</span>
-                  <span className={`flex h-11 items-center gap-2.5 rounded-xl border px-3.5 text-sm ${isLight ? "border-slate-200 bg-white text-slate-600" : "border-white/10 bg-[#06121f] text-slate-300"}`}>
+                  <span className={`flex h-11 items-center gap-2.5 rounded-xl border px-3.5 text-sm ${isLight ? "border-slate-200 bg-white text-slate-600" : "border-white/10 bg-[#05162f] text-slate-300"}`}>
                     <Paperclip className={isLight ? "h-4 w-4 shrink-0 text-slate-400" : "h-4 w-4 shrink-0 text-slate-500"} />
                     <input
                       type="file"
                       onChange={(event) => setSelectedFile(event.target.files?.[0]?.name ?? "")}
-                      className="min-w-0 flex-1 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-civic-blue-deep file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#ffffff]"
+                      className="min-w-0 flex-1 text-xs file:mr-3 file:rounded-full file:border-0 file:bg-civic-blue-deep file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#ffffff]"
                     />
                   </span>
                 </label>
@@ -186,7 +186,7 @@ export function ContributionForm() {
                     className={`w-full resize-none rounded-xl border px-3.5 py-3 text-sm leading-6 outline-none transition ${
                       isLight
                         ? "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-civic-blue focus:ring-2 focus:ring-civic-blue/15"
-                        : "border-white/10 bg-[#06121f] text-slate-100 placeholder:text-slate-500 focus:border-sky-300/50"
+                        : "border-white/10 bg-[#05162f] text-slate-100 placeholder:text-slate-500 focus:border-sky-300/50"
                     }`}
                     placeholder="Ej: en la plaza de mi barrio los juegos estan rotos y no hay luz de noche..."
                   />
@@ -284,7 +284,7 @@ function Field({
         className={`h-11 w-full rounded-xl border px-3.5 text-sm outline-none transition ${
           isLight
             ? "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-civic-blue focus:ring-2 focus:ring-civic-blue/15"
-            : "border-white/10 bg-[#06121f] text-slate-100 placeholder:text-slate-500 focus:border-sky-300/50"
+            : "border-white/10 bg-[#05162f] text-slate-100 placeholder:text-slate-500 focus:border-sky-300/50"
         }`}
       />
     </label>

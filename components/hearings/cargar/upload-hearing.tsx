@@ -152,7 +152,7 @@ export function UploadHearing({
           {processingError ? (
             <>
               <TriangleAlert className="mx-auto h-8 w-8 text-amber-300" />
-              <h1 className="mt-4 text-2xl font-black text-white">No se pudo procesar la audiencia</h1>
+              <h1 className="mt-4 text-2xl font-extrabold text-white">No se pudo procesar la audiencia</h1>
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-amber-100/90">{processingError}</p>
               <p className="mx-auto mt-2 max-w-md text-xs leading-6 text-slate-500">
                 La audiencia quedó creada: desde su detalle podés ver el motivo y volver a lanzar el procesamiento.
@@ -160,7 +160,7 @@ export function UploadHearing({
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
                 <Link
                   href={`/audiencias/${processingId}`}
-                  className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-black text-white"
+                  className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
                 >
                   Ir al detalle y reintentar
                 </Link>
@@ -174,8 +174,8 @@ export function UploadHearing({
             </>
           ) : (
             <>
-              <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#1f89f6]" />
-              <h1 className="mt-4 text-2xl font-black text-white">Procesando la audiencia…</h1>
+              <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#0166ff]" />
+              <h1 className="mt-4 text-2xl font-extrabold text-white">Procesando la audiencia…</h1>
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-400">
                 Se está bajando y transcribiendo el audio, y cruzando el debate contra las mininormas del código nuevo. Puede demorar según la duración. Podés cerrar esta pantalla: la audiencia aparece en el registro cuando termina.
               </p>
@@ -197,7 +197,7 @@ export function UploadHearing({
           <Upload className="h-4 w-4" />
           Cargar audiencia
         </div>
-        <h1 className="text-3xl font-black leading-tight text-white">Registrar una audiencia grabada</h1>
+        <h1 className="text-3xl font-extrabold leading-tight text-white">Registrar una audiencia grabada</h1>
         <p className="mt-3 text-sm leading-7 text-slate-300">
           Registrá una audiencia ya ocurrida y corré el mismo cruce contra las mininormas del código nuevo, en lote. Los cruces son sugerencias para el equipo; la transcripción original no se altera.
         </p>
@@ -241,7 +241,7 @@ export function UploadHearing({
                   disabled={disabled}
                   onClick={() => setMode(option.id)}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-xs font-black transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                    mode === option.id ? "border-[#1f89f6] bg-civic-blue/15 text-sky-100" : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-slate-200"
+                    mode === option.id ? "border-[#0166ff] bg-civic-blue/15 text-sky-100" : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-slate-200"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -255,7 +255,7 @@ export function UploadHearing({
           <div className="mt-3">
             {mode === "transcript" ? (
               <div>
-                <input type="file" accept=".txt,.vtt,.srt,text/plain" onChange={(event) => onTranscriptFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-civic-blue file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
+                <input type="file" accept=".txt,.vtt,.srt,text/plain" onChange={(event) => onTranscriptFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-full file:border-0 file:bg-civic-blue file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
                 {transcriptContent ? (
                   <div className="mt-2 rounded-md border border-white/10 bg-slate-950/40 p-3">
                     <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">{transcriptName} · vista previa</p>
@@ -269,13 +269,13 @@ export function UploadHearing({
             ) : null}
             {mode === "pdf" ? (
               <div>
-                <input type="file" accept=".pdf,application/pdf" onChange={(event) => setPdfFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-civic-blue file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
+                <input type="file" accept=".pdf,application/pdf" onChange={(event) => setPdfFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-full file:border-0 file:bg-civic-blue file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
                 {pdfFile ? <p className="mt-2 text-xs font-bold text-slate-400">{pdfFile.name}</p> : null}
                 <p className="mt-2 text-xs leading-5 text-slate-500">Se lee el texto del PDF, se cruza con las mininormas del código nuevo y queda en el conocimiento de Migue. Necesita PDF con texto seleccionable (no escaneos).</p>
               </div>
             ) : null}
             {mode === "audio" ? (
-              <input type="file" accept="audio/*,video/*" onChange={(event) => setAudioFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-civic-blue file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
+              <input type="file" accept="audio/*,video/*" onChange={(event) => setAudioFile(event.target.files?.[0] ?? null)} className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-full file:border-0 file:bg-civic-blue file:px-4 file:py-2 file:text-sm file:font-black file:text-white" />
             ) : null}
           </div>
         </div>
@@ -285,7 +285,7 @@ export function UploadHearing({
         {(mode === "youtube" || mode === "audio") && !audioAvailable ? <Notice>La transcripción de audio (yt-dlp/Whisper) no está disponible en este entorno. Usá &quot;Subir transcripción&quot; o &quot;PDF&quot;, que funcionan siempre.</Notice> : null}
         {error ? <p className="mt-4 text-xs font-bold text-amber-200">{error}</p> : null}
 
-        <button type="button" onClick={submit} disabled={!canSubmit} className="urban-button mt-6 inline-flex items-center gap-2 rounded-md bg-civic-blue px-5 py-3 text-sm font-black text-white disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="button" onClick={submit} disabled={!canSubmit} className="urban-button mt-6 inline-flex items-center gap-2 rounded-full bg-civic-blue px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
           {submitting ? "Cargando…" : "Cargar y procesar"}
         </button>

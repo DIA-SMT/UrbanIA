@@ -49,7 +49,7 @@ export function SourceCitation({ source }: { source: AnswerSource }) {
             <p className="max-h-52 overflow-y-auto whitespace-pre-line text-[11px] leading-6 text-slate-600 dark:text-slate-300">
               {source.before}
               {source.match ? (
-                <mark className="rounded-sm bg-[#f6d500]/40 px-1 text-slate-900 dark:bg-[#f6d500]/25 dark:text-amber-50">
+                <mark className="rounded-sm bg-[#f4dc00]/40 px-1 text-slate-900 dark:bg-[#f4dc00]/25 dark:text-amber-50">
                   {source.match}
                 </mark>
               ) : null}

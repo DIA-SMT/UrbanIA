@@ -168,7 +168,7 @@ export function CodeExplorer({ chapters, documentTitle, ordinanceNumber, version
           <BookOpenCheck className="h-3.5 w-3.5" />
           {ordinanceNumber ? `Ordenanza ${ordinanceNumber}` : "Archivo digital"}
         </div>
-        <h1 className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem] ${isLight ? "text-slate-900" : "text-white"}`}>
+        <h1 className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem] ${isLight ? "text-slate-900" : "text-white"}`}>
           {documentTitle}
         </h1>
         <p className={`mt-4 max-w-2xl text-sm leading-7 ${isLight ? "text-slate-600" : "text-slate-400"}`}>

@@ -49,7 +49,7 @@ export function SettingsModal({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="flex max-h-[86vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(2,6,23,0.4)] outline-none dark:border-white/10 dark:bg-[#0d1b2a]"
+        className="flex max-h-[86vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(2,6,23,0.4)] outline-none dark:border-white/10 dark:bg-[#0b2549]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex shrink-0 items-start gap-3 border-b border-slate-200 p-4 dark:border-white/10">

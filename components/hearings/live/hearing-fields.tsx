@@ -59,7 +59,7 @@ function HearingFieldsBase({
             disabled={disabled || completing}
             className="urban-button inline-flex shrink-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-black text-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {completing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 text-[#1f89f6]" />}
+            {completing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 text-[#0166ff]" />}
             {completing ? "Analizando el dictado..." : "Completar con IA"}
           </button>
         ) : null}

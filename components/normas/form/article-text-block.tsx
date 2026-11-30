@@ -43,7 +43,7 @@ export function ArticleTextBlock({
             <button
               type="button"
               onClick={onUseProposed}
-              className="urban-button inline-flex items-center gap-1.5 rounded-md bg-civic-blue px-3 py-1.5 text-xs font-semibold text-white"
+              className="urban-button inline-flex items-center gap-1.5 rounded-full bg-civic-blue px-3 py-1.5 text-xs font-semibold text-white"
             >
               <Check className="h-3.5 w-3.5" />
               Usar este texto

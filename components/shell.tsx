@@ -93,12 +93,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <main className="min-h-screen bg-urban-canvas text-slate-900 transition-colors duration-300 dark:bg-[#07111d] dark:text-slate-100">
+    <main className="min-h-screen bg-urban-canvas text-slate-900 transition-colors duration-300 dark:bg-[#05162f] dark:text-slate-100">
       <div className="flex min-h-screen">
         <motion.aside
           animate={{ width: collapsed ? 84 : 244 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-y-0 left-0 z-40 hidden border-r border-slate-200/80 bg-white/95 p-3 shadow-[8px_0_32px_rgba(15,23,42,0.04)] backdrop-blur-xl lg:flex lg:flex-col dark:border-white/10 dark:bg-[#091725]/95"
+          className="fixed inset-y-0 left-0 z-40 hidden border-r border-slate-200/80 bg-white/95 p-3 shadow-[8px_0_32px_rgba(9,35,76,0.04)] backdrop-blur-xl lg:flex lg:flex-col dark:border-white/10 dark:bg-[#081d3d]/95"
         >
           <div className={`relative flex h-16 items-center ${collapsed ? "justify-center" : "justify-between px-2"}`}>
             <div className={collapsed ? "[&>div>div:last-child]:hidden" : ""}><Brand /></div>
@@ -106,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {collapsed && (
               <button
                 onClick={toggleSidebar}
-                className="absolute -right-6 top-1/2 z-50 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition hover:border-sky-300 hover:text-sky-700 dark:border-white/10 dark:bg-[#102235] dark:text-slate-200"
+                className="absolute -right-6 top-1/2 z-50 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition hover:border-sky-300 hover:text-sky-700 dark:border-white/10 dark:bg-[#0f2d57] dark:text-slate-200"
                 aria-label="Expandir navegacion"
                 title="Expandir navegacion"
               >
@@ -123,7 +123,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {mobileOpen && (
             <>
               <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileOpen(false)} className="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-sm lg:hidden" aria-label="Cerrar navegacion" />
-              <motion.aside initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={{ type: "spring", damping: 28, stiffness: 300 }} className="fixed inset-y-0 left-0 z-50 w-[278px] overflow-y-auto bg-white p-4 shadow-2xl dark:bg-[#091725] lg:hidden">
+              <motion.aside initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={{ type: "spring", damping: 28, stiffness: 300 }} className="fixed inset-y-0 left-0 z-50 w-[278px] overflow-y-auto bg-white p-4 shadow-2xl dark:bg-[#081d3d] lg:hidden">
                 <div className="flex items-center justify-between"><Brand /><button onClick={() => setMobileOpen(false)} className="icon-button"><X className="h-5 w-5" /></button></div>
                 <nav className="mt-7 space-y-1">{visibleSections.map((section) => <SidebarGroup key={section.title} section={section} pathname={pathname} open={openGroup === section.title} onToggle={() => setOpenGroup((current) => current === section.title ? "" : section.title)} />)}</nav>
               </motion.aside>
@@ -132,10 +132,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
 
         <div className={`min-w-0 flex-1 transition-[padding] duration-300 ${collapsed ? "lg:pl-[84px]" : "lg:pl-[244px]"}`}>
-          <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#07111d]/85 md:px-6">
+          <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3.5 shadow-[0_1px_0_rgba(9,35,76,0.03)] backdrop-blur-xl dark:border-white/10 dark:bg-[#05162f]/85 md:px-6">
             <div className="mx-auto flex max-w-[1600px] items-center gap-3">
               <button onClick={() => setMobileOpen(true)} className="icon-button lg:hidden" aria-label="Abrir navegacion"><Menu className="h-5 w-5" /></button>
-              <div className="lg:hidden"><Brand /></div>
+              <div className="min-w-0 lg:hidden"><Brand compact /></div>
               <div className="flex items-center gap-2">
                 <button onClick={goBack} className="icon-button" aria-label="Volver" title="Volver"><ArrowLeft className="h-4 w-4" /></button>
                 <Link href="/" className="icon-button" aria-label="Ir al inicio" title="Inicio"><Home className="h-4 w-4" /></Link>
@@ -143,7 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div data-tour="header-actions" className="ml-auto flex items-center gap-2">
                 <button
                   onClick={tour.start}
-                  className="hidden items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-sky-300 hover:text-sky-700 md:inline-flex dark:border-white/10 dark:text-slate-300 dark:hover:border-sky-400/40 dark:hover:text-sky-200"
+                  className="hidden h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600 md:inline-flex dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-sky-400/40 dark:hover:bg-white/[0.08] dark:hover:text-sky-200"
                   title="Recorrido guiado por el sistema"
                 >
                   <CircleHelp className="h-4 w-4" />
@@ -206,7 +206,7 @@ function UserMenu({ user, loaded }: { user: SessionUser | null; loaded: boolean 
 
   if (!user) {
     return (
-      <Link href="/ingresar" className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-sky-300 hover:text-sky-700 md:flex dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
+      <Link href="/ingresar" className="hidden h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600 md:flex dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
         <LogIn className="h-4 w-4" />
         Ingresar
       </Link>
@@ -217,16 +217,16 @@ function UserMenu({ user, loaded }: { user: SessionUser | null; loaded: boolean 
     <div ref={menuRef} className="relative hidden md:block">
       <button
         onClick={() => setOpen((current) => !current)}
-        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-sm font-semibold dark:border-white/10 dark:bg-white/[0.04]"
+        className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-2.5 text-sm font-semibold dark:border-white/10 dark:bg-white/[0.04]"
         aria-expanded={open}
         aria-haspopup="menu"
       >
-        <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#1f89f6] text-xs text-white">{user.name.charAt(0).toUpperCase()}</span>
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0166ff] text-xs text-white">{user.name.charAt(0).toUpperCase()}</span>
         <span className="max-w-32 truncate">{user.name}</span>
         <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open ? (
-        <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#0d1b2a]">
+        <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#0b2549]">
           <div className="border-b border-slate-200 px-4 py-3 dark:border-white/10">
             <p className="truncate text-sm font-black text-slate-900 dark:text-white">{user.name}</p>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{roleLabels[user.role] ?? user.role}</p>
@@ -249,7 +249,7 @@ function SidebarGroup({ section, pathname, open, collapsed = false, onToggle }: 
   // Sección con href = link directo, sin desplegable.
   if (section.href) {
     const active = isActive(pathname, section.href);
-    return <Link href={section.href} data-tour={section.tourId} title={collapsed ? section.title : undefined} className={`nav-link group relative ${active ? "nav-link-active" : ""} ${collapsed ? "justify-center px-0" : ""}`}><Icon className="h-[18px] w-[18px] shrink-0" />{!collapsed && <span className="flex-1 truncate text-left">{section.title}</span>}{active && <motion.span layoutId="active-nav" className="absolute left-0 h-5 w-0.5 rounded-r bg-[#1f89f6]" />}</Link>;
+    return <Link href={section.href} data-tour={section.tourId} title={collapsed ? section.title : undefined} className={`nav-link group relative ${active ? "nav-link-active" : ""} ${collapsed ? "justify-center px-0" : ""}`}><Icon className="h-[18px] w-[18px] shrink-0" />{!collapsed && <span className="flex-1 truncate text-left">{section.title}</span>}{active && <motion.span layoutId="active-nav" className="absolute left-0 h-4 w-[3px] rounded-r bg-[#0166ff]" />}</Link>;
   }
   const active = section.items.some((item) => isActive(pathname, item.href));
   return <div data-tour={section.tourId}><button onClick={onToggle} title={collapsed ? section.title : undefined} className={`nav-link group w-full ${active ? "text-sky-700 dark:text-sky-200" : ""} ${collapsed ? "justify-center px-0" : ""}`}><Icon className="h-[18px] w-[18px] shrink-0" />{!collapsed && <><span className="flex-1 text-left">{section.title}</span><ChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} /></>}</button><AnimatePresence initial={false}>{open && !collapsed ? <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden"><div className="ml-4 space-y-1 border-l border-slate-200 py-1 pl-2 dark:border-white/10">{section.items.map((item) => <SidebarLink key={item.label} {...item} active={isActive(pathname, item.href)} />)}</div></motion.div> : null}</AnimatePresence></div>;
@@ -262,11 +262,11 @@ function MobileBottomNavigation({ pathname, onMore }: { pathname: string; onMore
     { label: "Participacion", href: "/audiencias", icon: Users },
     { label: "Consulta CPU", href: "/consulta-cpu", icon: MessagesSquare }
   ];
-  return <nav aria-label="Navegacion movil" className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-5 rounded-2xl border border-slate-200 bg-white/95 p-1.5 shadow-[0_14px_40px_rgba(15,23,42,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#091725]/95 lg:hidden">{items.map((item) => { const Icon = item.icon; const active = isActive(pathname, item.href); return <Link key={item.label} href={item.href} className={`flex min-w-0 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold ${active ? "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-200" : "text-slate-500"}`}><Icon className="h-4 w-4" /><span className="truncate">{item.label}</span></Link>; })}<button onClick={onMore} className="flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold text-slate-500"><MoreHorizontal className="h-4 w-4" /><span>Mas</span></button></nav>;
+  return <nav aria-label="Navegacion movil" className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-5 rounded-2xl border border-slate-200 bg-white/95 p-1.5 shadow-[0_14px_40px_rgba(9,35,76,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-[#081d3d]/95 lg:hidden">{items.map((item) => { const Icon = item.icon; const active = isActive(pathname, item.href); return <Link key={item.label} href={item.href} className={`flex min-w-0 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold ${active ? "bg-sky-50 text-sky-600 dark:bg-sky-400/10 dark:text-sky-200" : "text-slate-500"}`}><Icon className="h-4 w-4" /><span className="truncate">{item.label}</span></Link>; })}<button onClick={onMore} className="flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-bold text-slate-500"><MoreHorizontal className="h-4 w-4" /><span>Mas</span></button></nav>;
 }
 
 function SidebarLink({ href, label, icon: Icon, active, collapsed = false }: { href: string; label: string; icon: React.ComponentType<{ className?: string }>; active: boolean; collapsed?: boolean }) {
-  return <Link href={href} title={collapsed ? label : undefined} className={`nav-link group relative ${active ? "nav-link-active" : ""} ${collapsed ? "justify-center px-0" : ""}`}><Icon className="h-[18px] w-[18px] shrink-0" />{!collapsed && <span className="truncate">{label}</span>}{active && <motion.span layoutId="active-nav" className="absolute left-0 h-5 w-0.5 rounded-r bg-[#1f89f6]" />}</Link>;
+  return <Link href={href} title={collapsed ? label : undefined} className={`nav-link group relative ${active ? "nav-link-active" : ""} ${collapsed ? "justify-center px-0" : ""}`}><Icon className="h-[18px] w-[18px] shrink-0" />{!collapsed && <span className="truncate">{label}</span>}{active && <motion.span layoutId="active-nav" className="absolute left-0 h-4 w-[3px] rounded-r bg-[#0166ff]" />}</Link>;
 }
 
 function applyTheme(theme: ThemeMode) {

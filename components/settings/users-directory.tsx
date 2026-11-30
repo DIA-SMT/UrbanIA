@@ -255,7 +255,7 @@ export function UsersDirectory({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             role="status"
-            className="fixed bottom-6 right-6 z-[95] rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700 shadow-card dark:border-emerald-400/40 dark:bg-[#0d1b2a] dark:text-emerald-200"
+            className="fixed bottom-6 right-6 z-[95] rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700 shadow-card dark:border-emerald-400/40 dark:bg-[#0b2549] dark:text-emerald-200"
           >
             {toast}
           </motion.p>
@@ -344,7 +344,7 @@ function UserAvatar({ user }: { user: Pick<UserListItem, "name" | "lastName" | "
     return <img src={user.avatarUrl} alt="" className="h-9 w-9 shrink-0 rounded-xl object-cover" />;
   }
   return (
-    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#1f89f6]/10 text-xs font-black text-[#1f89f6] dark:bg-sky-400/15 dark:text-sky-200">
+    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#0166ff]/10 text-xs font-black text-[#0166ff] dark:bg-sky-400/15 dark:text-sky-200">
       {initials(user)}
     </span>
   );
@@ -446,7 +446,7 @@ function RowActions({
               ref={menuRef}
               role="menu"
               style={{ top: position.top, bottom: position.bottom, right: position.right }}
-              className="fixed z-[80] w-52 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-left shadow-xl dark:border-white/10 dark:bg-[#0d1b2a]"
+              className="fixed z-[80] w-52 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-left shadow-xl dark:border-white/10 dark:bg-[#0b2549]"
             >
               {items.map((item) => {
                 const Icon = item.icon;
@@ -532,7 +532,7 @@ function ModalFooter({ busy, confirmLabel, danger, onClose }: { busy: boolean; c
         type="submit"
         disabled={busy}
         className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white transition active:scale-[0.97] disabled:opacity-60 ${
-          danger ? "bg-rose-600 hover:bg-rose-700" : "bg-[#1f89f6] shadow-[0_8px_24px_rgba(31,137,246,0.22)] hover:bg-[#087bec]"
+          danger ? "bg-rose-600 hover:bg-rose-700" : "bg-[#0166ff] shadow-[0_8px_24px_rgba(1,102,255,0.22)] hover:bg-[#0047c2]"
         }`}
       >
         {busy ? "Guardando..." : confirmLabel}

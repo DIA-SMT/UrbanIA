@@ -172,7 +172,7 @@ function TopicRow({
             <button
               type="button"
               onClick={onDraft}
-              className="urban-button inline-flex shrink-0 items-center gap-1.5 rounded-md bg-civic-blue px-3 py-2 text-xs font-bold text-white"
+              className="urban-button inline-flex shrink-0 items-center gap-1.5 rounded-full bg-civic-blue px-3 py-2 text-xs font-bold text-white"
             >
               <PenLine className="h-3.5 w-3.5" />
               Redactar norma
@@ -182,7 +182,7 @@ function TopicRow({
       </div>
 
       <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/[0.04]">
-        <div className="h-full rounded-full bg-[#1f89f6]" style={{ width: `${width}%` }} />
+        <div className="h-full rounded-full bg-[#0166ff]" style={{ width: `${width}%` }} />
       </div>
 
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
@@ -312,7 +312,7 @@ function PickReformModal({
                   {reform.normCount} {reform.normCount === 1 ? "norma" : "normas"}
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#1f89f6]" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-[#0166ff]" />
             </button>
           ))}
         </div>

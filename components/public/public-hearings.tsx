@@ -43,7 +43,7 @@ export function PublicHearings({ hearings }: { hearings: PublicHearingListItem[]
         </Link>
 
         <header className="mt-4">
-          <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1f89f6]">Participación</p>
+          <p className="text-xs font-black uppercase tracking-[0.14em] text-[#0166ff]">Participación</p>
           <h1 className={`mt-1 text-2xl font-black leading-tight md:text-3xl ${isLight ? "text-slate-900" : "text-white"}`}>
             Audiencias públicas
           </h1>
@@ -56,7 +56,7 @@ export function PublicHearings({ hearings }: { hearings: PublicHearingListItem[]
         {hearings.length === 0 ? (
           <section
             className={`mt-8 rounded-2xl border p-10 text-center ${
-              isLight ? "border-slate-200/80 bg-white" : "border-white/10 bg-[#0d1b2a]"
+              isLight ? "border-slate-200/80 bg-white" : "border-white/10 bg-[#0b2549]"
             }`}
           >
             <CalendarDays className={`mx-auto h-8 w-8 ${isLight ? "text-slate-300" : "text-slate-600"}`} aria-hidden />
@@ -105,7 +105,7 @@ function HearingRow({ hearing, isLight }: { hearing: PublicHearingListItem; isLi
   return (
     <article
       className={`flex flex-wrap items-center gap-4 rounded-2xl border p-4 ${
-        isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0d1b2a]"
+        isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0b2549]"
       }`}
     >
       <div className="min-w-0 flex-1">
@@ -136,7 +136,7 @@ function HearingRow({ hearing, isLight }: { hearing: PublicHearingListItem; isLi
             href={hearing.summaryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="urban-button inline-flex items-center gap-2 rounded-xl bg-[#1f89f6] px-3.5 py-2 text-xs font-bold text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)] hover:bg-[#087bec]"
+            className="urban-button inline-flex items-center gap-2 rounded-full bg-[#0166ff] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0047c2]"
           >
             <FileText className="h-4 w-4" aria-hidden />
             Resumen (PDF)

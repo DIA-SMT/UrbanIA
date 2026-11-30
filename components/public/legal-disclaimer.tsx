@@ -75,7 +75,7 @@ export function LegalDisclaimer() {
   if (estado !== "visible" || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[#08121f]/70 p-4 text-left backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[#061630]/70 p-4 text-left backdrop-blur-[2px]">
       <div
         role="dialog"
         aria-modal="true"
@@ -138,7 +138,7 @@ export function LegalDisclaimer() {
               type="button"
               onClick={aceptar}
               autoFocus
-              className="urban-button inline-flex items-center justify-center gap-2 rounded-lg bg-[#1f89f6] px-5 py-2.5 text-sm font-black text-white transition hover:bg-[#0066ff]"
+              className="urban-button inline-flex items-center justify-center gap-2 rounded-full bg-[#0166ff] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0047c2]"
             >
               <ShieldCheck className="h-4 w-4" />
               Entendido, acepto

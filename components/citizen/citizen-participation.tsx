@@ -342,7 +342,7 @@ export function CitizenParticipation() {
               <Users className="h-4 w-4" />
               Ciudadania activa
             </div>
-            <h1 className="max-w-3xl text-3xl font-black leading-tight text-white md:text-5xl">Participacion ciudadana</h1>
+            <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-5xl">Participacion ciudadana</h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
               Espacio para registrar propuestas, priorizar ideas, reunir comentarios y alimentar decisiones urbanas con trazabilidad publica.
             </p>
@@ -816,7 +816,7 @@ function ContactComposer({ contribution, onClose }: { contribution: CitizenContr
           href={gmailUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-md bg-[#1f89f6] px-3 py-2 text-xs font-black text-white transition hover:bg-[#087bec]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0166ff] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0047c2]"
         >
           <ArrowUpRight className="h-3.5 w-3.5" />
           Abrir en Gmail

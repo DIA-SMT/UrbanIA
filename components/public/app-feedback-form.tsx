@@ -97,7 +97,7 @@ export function AppFeedbackForm() {
           Sobre el portal
         </div>
         <h1
-          className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem] ${
+          className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem] ${
             isLight ? "text-slate-900" : "text-white"
           }`}
         >

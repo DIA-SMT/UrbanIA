@@ -489,15 +489,15 @@ export function HearingDetail({
         </Link>
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-3xl font-black leading-tight text-white">{hearing.title}</h1>
+            <h1 className="text-3xl font-extrabold leading-tight text-white">{hearing.title}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-slate-400">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4 text-[#1f89f6]" />
+                <CalendarDays className="h-4 w-4 text-[#0166ff]" />
                 {formatDate(hearing.occurredAt)}
               </span>
               {hearing.location ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-[#1f89f6]" />
+                  <MapPin className="h-4 w-4 text-[#0166ff]" />
                   {hearing.location}
                 </span>
               ) : null}
@@ -513,7 +513,7 @@ export function HearingDetail({
             {canResume ? (
               <Link
                 href={`/audiencias/${hearing.id}/en-vivo`}
-                className="urban-button inline-flex items-center gap-1.5 rounded-md bg-civic-blue px-3 py-1.5 text-xs font-black text-white"
+                className="urban-button inline-flex items-center gap-1.5 rounded-full bg-civic-blue px-3 py-1.5 text-xs font-bold text-white"
               >
                 <Radio className="h-3.5 w-3.5" />
                 Continuar en vivo
@@ -648,7 +648,7 @@ export function HearingDetail({
           </Link>
         ) : hearing.topic ? (
           <span className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-slate-200">
-            <MessageSquareText className="h-3.5 w-3.5 text-[#1f89f6]" />
+            <MessageSquareText className="h-3.5 w-3.5 text-[#0166ff]" />
             {hearing.topic}
             <span className="text-[10px] font-normal text-slate-500">· tema libre</span>
           </span>
@@ -856,7 +856,7 @@ export function HearingDetail({
                           {match.atMs !== null ? ` · ${formatAtMs(match.atMs)}` : ""}
                         </span>
                       </div>
-                      <p className="mt-1.5 border-l-2 border-[#f6d500] pl-2 text-xs italic leading-5 text-slate-300">“{match.fragment}”</p>
+                      <p className="mt-1.5 border-l-2 border-[#f4dc00] pl-2 text-xs italic leading-5 text-slate-300">“{match.fragment}”</p>
                     </div>
                   ))}
                 </div>
@@ -932,7 +932,7 @@ export function HearingDetail({
               <div className="grid gap-2">
                 {hearing.mediaFiles.map((media) => (
                   <span key={media.id} className="inline-flex items-center gap-2 rounded-md border border-white/8 bg-white/[0.03] px-3 py-2 text-sm font-bold text-slate-200">
-                    <Paperclip className="h-3.5 w-3.5 text-[#1f89f6]" />
+                    <Paperclip className="h-3.5 w-3.5 text-[#0166ff]" />
                     {media.fileName}
                   </span>
                 ))}
@@ -1026,7 +1026,7 @@ function Section({
     <section data-tour={dataTour} className="urban-card rounded-lg p-4 lg:p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="inline-flex items-center gap-2 text-sm font-black text-white">
-          {Icon ? <Icon className="h-4 w-4 text-[#1f89f6]" /> : null}
+          {Icon ? <Icon className="h-4 w-4 text-[#0166ff]" /> : null}
           {title}
         </p>
         <div className="flex items-center gap-2">
@@ -1063,7 +1063,7 @@ function EditActions({ saving, error, onCancel, onSave }: { saving: boolean; err
           type="button"
           onClick={onSave}
           disabled={saving}
-          className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2 text-xs font-black text-white disabled:opacity-60"
+          className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
         >
           {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
           {saving ? "Guardando…" : "Guardar cambios"}

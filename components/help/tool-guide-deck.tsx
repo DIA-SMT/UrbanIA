@@ -36,7 +36,7 @@ export function ToolGuideDeck({ tools }: { tools: ToolGuide[] }) {
         return (
           <article
             key={tool.name}
-            className={`flex h-full flex-col rounded-xl border bg-white transition dark:bg-[#0d1b2a] ${
+            className={`flex h-full flex-col rounded-xl border bg-white transition dark:bg-[#0b2549] ${
               estaAbierta
                 ? "border-sky-300 shadow-md dark:border-sky-300/40"
                 : "border-slate-200 shadow-sm hover:border-sky-300/70 hover:shadow-md dark:border-white/10 dark:hover:border-sky-300/40"
@@ -49,9 +49,9 @@ export function ToolGuideDeck({ tools }: { tools: ToolGuide[] }) {
               onClick={() => setAbierta(estaAbierta ? null : tool.name)}
               aria-expanded={estaAbierta}
               aria-controls={panelId}
-              className="flex w-full items-start gap-3 rounded-xl p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0d1b2a]"
+              className="flex w-full items-start gap-3 rounded-xl p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0b2549]"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#1f89f6]/10 text-[#1f89f6] dark:bg-[#1f89f6]/15">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#0166ff]/10 text-[#0166ff] dark:bg-[#0166ff]/15">
                 <Icon className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
@@ -107,7 +107,7 @@ export function ToolGuideDeck({ tools }: { tools: ToolGuide[] }) {
                 {tool.tips?.length ? (
                   <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/[0.03]">
                     <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      <Lightbulb className="h-3.5 w-3.5 text-[#f6d500]" />
+                      <Lightbulb className="h-3.5 w-3.5 text-[#f4dc00]" />
                       Para tener en cuenta
                     </p>
                     <ul className="mt-1.5 space-y-1.5">
@@ -124,7 +124,7 @@ export function ToolGuideDeck({ tools }: { tools: ToolGuide[] }) {
                   {tool.href ? (
                     <Link
                       href={tool.href}
-                      className="urban-button inline-flex items-center gap-2 rounded-lg bg-[#1f89f6] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#0066ff]"
+                      className="urban-button inline-flex items-center gap-2 rounded-full bg-[#0166ff] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#0047c2]"
                     >
                       {tool.ctaLabel ?? "Ir a la herramienta"}
                       <ArrowRight className="h-4 w-4" />

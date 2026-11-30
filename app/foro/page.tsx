@@ -45,7 +45,7 @@ export default async function ForoPage({ searchParams }: PageProps) {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">Deliberación interna</p>
-          <h1 className="mt-2 text-3xl font-black tracking-[-0.035em] text-slate-950 dark:text-white">Foro de debates</h1>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.015em] text-slate-950 dark:text-white">Foro de debates</h1>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Preguntas urbanas concretas para debatir con postura entre equipos, antes de decidir.
           </p>
@@ -53,7 +53,7 @@ export default async function ForoPage({ searchParams }: PageProps) {
         <div className="flex items-center gap-2">
           <PageTour tourId="foro" steps={FORO_TOUR} />
           {canCreate ? (
-            <Link href="/foro/nuevo" data-tour="foro-nuevo" className="urban-button flex items-center gap-2 rounded-xl bg-[#1f89f6] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)] hover:bg-[#087bec]">
+            <Link href="/foro/nuevo" data-tour="foro-nuevo" className="urban-button flex items-center gap-2 rounded-full bg-[#0166ff] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0047c2]">
               <Plus className="h-4 w-4" />
               Nuevo debate
             </Link>

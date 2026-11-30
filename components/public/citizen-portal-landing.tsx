@@ -102,7 +102,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
           tapado por un velo. Solo queda un tinte/resplandor suave para que el
           texto respire. La key remonta el <video> al cambiar de tema. Con
           reduced-motion el video se oculta y queda el color plano. */}
-      <div aria-hidden className={`fixed inset-0 -z-10 ${isLight ? "bg-[#f8fbff]" : "bg-[#06121f]"}`}>
+      <div aria-hidden className={`fixed inset-0 -z-10 ${isLight ? "bg-[#f5f8fe]" : "bg-[#05162f]"}`}>
         <video
           key={isLight ? "clara" : "oscura"}
           src={isLight ? "/media/ola-ciudad-clara.mp4" : "/media/ola-ciudad.mp4"}
@@ -116,7 +116,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
           className={`absolute inset-0 ${
             isLight
               ? "bg-[radial-gradient(66%_54%_at_50%_38%,rgba(248,251,255,0.70),transparent_78%)]"
-              : "bg-[#06121f]/35"
+              : "bg-[#05162f]/35"
           }`}
         />
       </div>
@@ -128,8 +128,8 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
           aria-hidden
           className={`pointer-events-none absolute inset-0 -z-10 ${
             isLight
-              ? "bg-[radial-gradient(70%_60%_at_15%_0%,rgba(31,137,246,0.10),transparent_60%),radial-gradient(50%_50%_at_95%_10%,rgba(53,174,234,0.10),transparent_65%)]"
-              : "bg-[radial-gradient(70%_60%_at_15%_0%,rgba(31,137,246,0.18),transparent_60%),radial-gradient(50%_50%_at_95%_10%,rgba(53,174,234,0.10),transparent_65%)]"
+              ? "bg-[radial-gradient(70%_60%_at_15%_0%,rgba(1,102,255,0.10),transparent_60%),radial-gradient(50%_50%_at_95%_10%,rgba(45,176,255,0.10),transparent_65%)]"
+              : "bg-[radial-gradient(70%_60%_at_15%_0%,rgba(1,102,255,0.18),transparent_60%),radial-gradient(50%_50%_at_95%_10%,rgba(45,176,255,0.10),transparent_65%)]"
           }`}
         />
         <div className="mx-auto flex min-h-[72svh] max-w-6xl flex-col items-center justify-center px-5 py-16 text-center md:py-20">
@@ -138,13 +138,13 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
             Direccion de Inteligencia Artificial
           </div>
 
-          <h1 className="mt-7 font-display tracking-[-0.03em]">
+          <h1 className="mt-7 font-display tracking-[-0.015em]">
             <span className={`block text-[2.5rem] font-extrabold leading-[1] sm:text-[3.25rem] ${isLight ? "text-slate-900" : "text-white"}`}>
               Visualizador del
             </span>
             <span
               className={`mx-auto mt-1.5 block max-w-[15ch] text-[2.75rem] font-black leading-[0.94] sm:text-[3.75rem] lg:text-[4.25rem] ${
-                isLight ? "text-civic-blue-deep" : "text-civic-sky"
+                isLight ? "text-civic-blue" : "text-civic-sky"
               }`}
             >
               Codigo de Planeamiento Urbano
@@ -239,7 +239,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
         <section
           data-tour="sugerencias"
           className={`mt-16 rounded-2xl border p-6 md:p-8 ${
-            isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0d1b2a]"
+            isLight ? "border-slate-200 bg-white shadow-card" : "border-white/10 bg-[#0b2549]"
           }`}
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -249,7 +249,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
                 Sobre el portal
               </div>
               <h2
-                className={`mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] ${
+                className={`mt-3 font-display text-2xl font-bold tracking-[-0.015em] ${
                   isLight ? "text-slate-900" : "text-white"
                 }`}
               >
@@ -270,7 +270,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
 
         <section
           data-tour="migue"
-          className={`mt-16 rounded-2xl border p-6 md:p-8 ${isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0d1b2a]"}`}
+          className={`mt-16 rounded-2xl border p-6 md:p-8 ${isLight ? "border-slate-200 bg-white shadow-card" : "border-white/10 bg-[#0b2549]"}`}
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
@@ -278,7 +278,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
                 <MessageSquare className="h-3.5 w-3.5" />
                 Asistente urbano
               </div>
-              <h2 className={`mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] ${isLight ? "text-slate-900" : "text-white"}`}>
+              <h2 className={`mt-3 font-display text-2xl font-bold tracking-[-0.015em] ${isLight ? "text-slate-900" : "text-white"}`}>
                 Preguntale a Migue
               </h2>
               <p className={`mt-3 text-sm leading-6 ${isLight ? "text-slate-600" : "text-slate-400"}`}>
@@ -338,20 +338,20 @@ function EntryCard({
       data-tour={dataTour}
       className={`group rounded-2xl border p-6 transition duration-200 ${
         isLight
-          ? "border-slate-200/80 bg-white shadow-card hover:border-slate-300 hover:shadow-card-hover"
-          : "border-white/10 bg-[#0d1b2a] hover:border-sky-300/25"
+          ? "border-slate-200 bg-white shadow-card hover:-translate-y-0.5 hover:border-[#9bc9ff] hover:shadow-card-hover"
+          : "border-white/10 bg-[#0b2549] hover:border-sky-300/25"
       }`}
     >
-      <div className={isLight ? "grid h-11 w-11 place-items-center rounded-xl bg-sky-50 text-civic-blue-deep" : "grid h-11 w-11 place-items-center rounded-xl bg-sky-300/10 text-sky-200"}>
+      <div className={isLight ? "grid h-12 w-12 place-items-center rounded-[14px] bg-sky-50 text-civic-blue" : "grid h-12 w-12 place-items-center rounded-[14px] bg-sky-300/10 text-sky-200"}>
         <Icon className="h-5 w-5" />
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <p className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${isLight ? "text-slate-500" : "text-slate-400"}`}>
+        <p className={`text-[11px] font-bold uppercase tracking-[0.12em] ${isLight ? "text-sky-600" : "text-sky-200"}`}>
           {eyebrow}
         </p>
         {locked ? (
           <span
-            className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
               isLight ? "border-slate-200 bg-slate-50 text-slate-500" : "border-white/10 bg-white/[0.04] text-slate-400"
             }`}
           >
@@ -360,11 +360,11 @@ function EntryCard({
           </span>
         ) : null}
       </div>
-      <h2 className={`mt-1.5 font-display text-xl font-extrabold tracking-[-0.02em] ${isLight ? "text-slate-900" : "text-white"}`}>
+      <h2 className={`mt-1.5 font-display text-xl font-bold tracking-[-0.015em] ${isLight ? "text-slate-900" : "text-white"}`}>
         {title}
       </h2>
       <p className={`mt-3 text-sm leading-6 ${isLight ? "text-slate-600" : "text-slate-400"}`}>{detail}</p>
-      <span className={`mt-5 inline-flex items-center gap-1.5 text-sm font-semibold ${isLight ? "text-civic-blue-deep" : "text-sky-300"}`}>
+      <span className={`mt-5 inline-flex items-center gap-1.5 text-sm font-bold ${isLight ? "text-civic-blue" : "text-sky-300"}`}>
         {cta}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </span>

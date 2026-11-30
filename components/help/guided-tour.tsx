@@ -59,7 +59,7 @@ export function useGuidedTour(tourId: string): { open: boolean; start: () => voi
   return { open, start, close };
 }
 
-const HIGHLIGHT_STYLE = "0 0 0 3px rgba(31, 137, 246, 0.85), 0 0 0 8px rgba(31, 137, 246, 0.25)";
+const HIGHLIGHT_STYLE = "0 0 0 3px rgba(1, 102, 255, 0.85), 0 0 0 8px rgba(1, 102, 255, 0.25)";
 
 /**
  * Boton "¿Como funciona?" para las pantallas DENTRO del AppShell (tema por
@@ -158,12 +158,12 @@ export function GuidedTour({
       <div
         className={`rounded-2xl border p-5 shadow-2xl ${themed(
           "border-slate-200 bg-white text-slate-900",
-          "border-white/10 bg-[#0d1b2a] text-slate-100",
-          "border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-[#0d1b2a] dark:text-slate-100"
+          "border-white/10 bg-[#0b2549] text-slate-100",
+          "border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-[#0b2549] dark:text-slate-100"
         )}`}
       >
         <div className="flex items-start justify-between gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-[#1f89f6]/12 text-[#1f89f6]">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-[#0166ff]/12 text-[#0166ff]">
             <Compass className="h-4.5 w-4.5" />
           </span>
           <button
@@ -191,7 +191,7 @@ export function GuidedTour({
               key={dot}
               className={`h-1.5 rounded-full transition-all ${
                 dot === index
-                  ? "w-5 bg-[#1f89f6]"
+                  ? "w-5 bg-[#0166ff]"
                   : `w-1.5 ${themed("bg-slate-300", "bg-white/20", "bg-slate-300 dark:bg-white/20")}`
               }`}
             />
@@ -220,7 +220,7 @@ export function GuidedTour({
             <button
               type="button"
               onClick={() => (isLast ? onClose() : setIndex(index + 1))}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1f89f6] px-4 py-2 text-sm font-black text-white transition hover:bg-[#0066ff]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0166ff] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#0047c2]"
             >
               {isLast ? "Finalizar" : "Siguiente"}
               {isLast ? <Check className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}

@@ -36,7 +36,7 @@ export default async function RolesPage() {
             <article key={role} className="surface-panel p-5 transition-shadow duration-200 hover:shadow-card-hover">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-[#1f89f6] dark:bg-sky-400/10">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-[#0166ff] dark:bg-sky-400/10">
                     <ShieldCheck className="h-5 w-5" />
                   </span>
                   <div>

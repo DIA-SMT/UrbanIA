@@ -13,19 +13,19 @@ UrbanIA debe respetar la identidad visual de la Municipalidad de San Miguel de T
 
 ### Paleta base
 
-Usar esta paleta como base del sistema visual:
+UrbanIA comparte el sistema visual de Applaza (DIA), con la paleta extraida del logo oficial. Usar esta paleta como base:
 
-- Azul institucional: `#1f89f6`.
-- Azul intenso auxiliar: `#0066ff`.
-- Celeste municipal: `#35aeea`.
-- Amarillo del isotipo: `#f6d500`.
+- Azul municipal (primario): `#0166ff`. Hover y enlaces sobre blanco: `#0047c2`.
+- Celeste municipal: `#2db0ff`.
+- Amarillo del isotipo: `#f4dc00`. Para acentos (la "hoja" de los eyebrows, bordes destacados), nunca para texto chico.
+- Navy de titulos: `#09234c`. Texto: `#10284d`. Texto secundario: `#51647c`.
+- Fondo claro: `#f5f8fe`. Borde: `#d8e4f5`. Tintes pastel: `#eaf3ff`, `#e4f5ff`, `#fff7d1`, `#e6f7ec`.
 - Verde acento Ciudad Digital: `#81fc87`.
-- Fondo dark institucional: `#06121f`.
-- Panel dark: `#0d1b2a`.
-- Linea/borde: `#1f3550`.
-- Texto principal: `#eef7ff`.
+- Tema oscuro: fondo `#05162f`, panel `#0b2549`, linea `#1e3f70`, texto `#eef7ff`.
 
 El azul debe ser el color primario. El verde queda como acento puntual para estados positivos, aprobaciones o indicadores, no como color dominante.
+
+Tipografia: DM Sans para el cuerpo y Outfit para titulos. Formas: cards de 18px (`rounded-2xl`), inputs de 12px (`rounded-xl`), botones en pildora (`rounded-full`) y sombras suaves azuladas (`shadow-card`). En `tailwind.config.ts` las escalas `sky` y `slate` ya estan redefinidas con estos tonos.
 
 ## Criterio frontend
 

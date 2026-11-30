@@ -158,7 +158,7 @@ export function HearingDocuments({
     <section className="urban-card rounded-lg p-4 lg:p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="inline-flex items-center gap-2 text-sm font-black text-white">
-          <Paperclip className="h-4 w-4 text-[#1f89f6]" />
+          <Paperclip className="h-4 w-4 text-[#0166ff]" />
           Documentos adjuntos
         </p>
         {canUpload ? (
@@ -203,7 +203,7 @@ export function HearingDocuments({
                 rel="noreferrer"
                 className="inline-flex min-w-0 items-center gap-2 text-sm font-bold text-slate-200 transition hover:text-sky-200"
               >
-                <Paperclip className="h-3.5 w-3.5 shrink-0 text-[#1f89f6]" />
+                <Paperclip className="h-3.5 w-3.5 shrink-0 text-[#0166ff]" />
                 <span className="truncate">{document.fileName}</span>
                 {document.sizeBytes !== null ? <span className="shrink-0 text-[11px] font-normal text-slate-500">· {formatSize(document.sizeBytes)}</span> : null}
               </a>

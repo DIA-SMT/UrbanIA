@@ -145,7 +145,7 @@ export function CpuChatPanel({
             {files.error}
           </p>
         ) : null}
-        <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm focus-within:border-[#1f89f6] dark:border-white/10 dark:bg-[#0d1b2a]">
+        <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm focus-within:border-[#0166ff] dark:border-white/10 dark:bg-[#0b2549]">
           <input
             ref={files.inputRef}
             type="file"
@@ -230,9 +230,9 @@ function EmptyState({ onPick, disabled }: { onPick: (question: string) => void; 
             onClick={() => onPick(suggestion)}
             className="urban-lift group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-left text-sm font-semibold text-slate-700 transition hover:border-sky-300 disabled:opacity-60 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200"
           >
-            <BookOpen className="h-4 w-4 shrink-0 text-[#1f89f6]" />
+            <BookOpen className="h-4 w-4 shrink-0 text-[#0166ff]" />
             <span className="min-w-0 flex-1">{suggestion}</span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#1f89f6]" />
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#0166ff]" />
           </button>
         ))}
       </div>
@@ -252,7 +252,7 @@ function MessageBubble({
   if (message.role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-[#1f89f6] px-4 py-2.5 text-sm leading-6 text-white shadow-sm">
+        <div className="max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-[#0166ff] px-4 py-2.5 text-sm leading-6 text-white shadow-sm">
           {message.content}
         </div>
       </div>
@@ -277,7 +277,7 @@ function MessageBubble({
 
   return (
     <div className="flex justify-start">
-      <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-[#0d1b2a]">
+      <div className="max-w-[92%] rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-[#0b2549]">
         <MarkdownText text={message.content} />
 
         {citations.length ? (
@@ -354,7 +354,7 @@ function DocumentChip({ doc, onDocumentClick }: { doc: DocumentRef; onDocumentCl
         title={`${doc.source}${doc.page ? ` · pág. ${doc.page}` : ""}`}
         className="inline-flex max-w-[260px] items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
       >
-        <FileText className="h-3.5 w-3.5 shrink-0 text-[#1f89f6]" />
+        <FileText className="h-3.5 w-3.5 shrink-0 text-[#0166ff]" />
         <span className="truncate">{doc.label}</span>
       </span>
     );
@@ -367,7 +367,7 @@ function DocumentChip({ doc, onDocumentClick }: { doc: DocumentRef; onDocumentCl
       title={`Ver fragmento — ${doc.source}${doc.page ? ` · pág. ${doc.page}` : ""}`}
       className="inline-flex max-w-[260px] items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-sky-300 hover:text-sky-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-sky-400/40 dark:hover:text-sky-200"
     >
-      <FileText className="h-3.5 w-3.5 shrink-0 text-[#1f89f6]" />
+      <FileText className="h-3.5 w-3.5 shrink-0 text-[#0166ff]" />
       <span className="truncate">{doc.label}</span>
     </button>
   );
@@ -376,8 +376,8 @@ function DocumentChip({ doc, onDocumentClick }: { doc: DocumentRef; onDocumentCl
 function ThinkingBubble() {
   return (
     <div className="flex justify-start">
-      <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm dark:border-white/10 dark:bg-[#0d1b2a] dark:text-slate-400">
-        <Loader2 className="h-4 w-4 animate-spin text-[#1f89f6]" />
+      <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-500 shadow-sm dark:border-white/10 dark:bg-[#0b2549] dark:text-slate-400">
+        <Loader2 className="h-4 w-4 animate-spin text-[#0166ff]" />
         Consultando el Código de Planeamiento...
       </div>
     </div>

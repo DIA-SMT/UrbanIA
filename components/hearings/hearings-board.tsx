@@ -94,7 +94,7 @@ export function HearingsBoard({
                 <Brain className="h-4 w-4" />
                 Memoria Pública Urbana
               </div>
-              <h1 className="max-w-3xl text-3xl font-black leading-tight text-white md:text-4xl">Audiencias Públicas</h1>
+              <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-4xl">Audiencias Públicas</h1>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
                 Registro y consulta de las audiencias sobre el código nuevo: cada una queda persistida, con su cruce contra las mininormas de la Fábrica de Normas y su análisis. La IA orienta; el equipo valida.
               </p>
@@ -102,7 +102,7 @@ export function HearingsBoard({
             <div className="flex flex-wrap items-center gap-2" data-tour={canCreate ? "acciones" : undefined}>
               {canCreate ? (
                 <>
-                  <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-3 text-sm font-black text-white">
+                  <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-3 text-sm font-bold text-white">
                     <Plus className="h-4 w-4" />
                     Nueva audiencia
                   </Link>
@@ -177,7 +177,7 @@ export function HearingsBoard({
             }
             action={
               canCreate && isLive && !hearings.length ? (
-                <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-black text-white">
+                <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white">
                   <Plus className="h-4 w-4" />
                   Nueva audiencia
                 </Link>

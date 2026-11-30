@@ -69,42 +69,50 @@ export function PortalHeader({
   return (
     <header
       className={`sticky top-0 z-30 border-b backdrop-blur-md ${
-        isLight ? "border-slate-200/70 bg-[#f8fbff]/80" : "border-white/10 bg-[#06121f]/80"
+        isLight ? "border-slate-200 bg-white/90 shadow-[0_1px_0_rgba(9,35,76,0.03)]" : "border-white/10 bg-[#05162f]/85"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
+      <div className="mx-auto flex min-h-[72px] max-w-6xl items-center justify-between gap-3 px-5 py-3">
+        {/* Lockup de Applaza: logo oficial + ciudad, separador y producto. */}
+        <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
           <Image
             src="/brand/logo-municipalidad-smt-transparent.png"
             alt="Municipalidad de San Miguel de Tucuman"
             width={40}
             height={40}
             priority
-            className="h-10 w-10 object-contain"
+            className="h-10 w-10 shrink-0 object-contain"
           />
+          <span className={`hidden shrink-0 whitespace-nowrap leading-tight xl:block ${isLight ? "text-slate-950" : "text-white"}`}>
+            <small className={`block text-[10px] font-semibold uppercase tracking-[0.12em] ${isLight ? "text-slate-500" : "text-slate-400"}`}>
+              Ciudad
+            </small>
+            <b className="block font-display text-[15px] font-bold tracking-[-0.015em]">San Miguel de Tucumán</b>
+          </span>
+          <i aria-hidden className={`mx-1.5 hidden h-9 w-[1.5px] shrink-0 xl:block ${isLight ? "bg-[#c5d6ec]" : "bg-white/15"}`} />
           <div className="min-w-0">
-            <p className={`flex items-center gap-2 font-display text-base font-extrabold leading-none tracking-tight ${isLight ? "text-slate-900" : "text-white"}`}>
+            <p className={`flex items-center gap-2 font-display text-[17px] font-bold leading-none tracking-[-0.015em] ${isLight ? "text-slate-950" : "text-white"}`}>
               UrbanIA
               {/* Distintivo permanente, no un cartel que se cierra y no vuelve:
                   la plataforma esta en beta y quien la usa tiene que poder verlo
                   en cualquier momento, no solo en la primera visita. */}
               <span
-                className={`rounded-md border px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${
+                className={`rounded-full border px-2 py-0.5 font-sans text-[9px] font-bold uppercase tracking-[0.12em] ${
                   isLight
-                    ? "border-amber-300 bg-amber-50 text-amber-700"
+                    ? "border-[#f2e4a0] bg-[#fff7d1] text-[#7a5c00]"
                     : "border-amber-300/30 bg-amber-300/10 text-amber-200"
                 }`}
               >
                 Beta
               </span>
             </p>
-            <p className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] ${isLight ? "text-slate-500" : "text-slate-400"}`}>
+            <p className={`mt-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] ${isLight ? "text-sky-600" : "text-sky-200/80"}`}>
               Portal ciudadano
             </p>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 md:flex">
           <NavLink href="/" label="Inicio" isLight={isLight} active={active === "inicio"} />
           <NavLink href="/codigo" label="Codigo" isLight={isLight} active={active === "codigo"} />
           <NavLink href="/presentar" label="Participacion" isLight={isLight} active={active === "presentar"} />
@@ -116,9 +124,9 @@ export function PortalHeader({
           {onStartTour ? (
             <button
               onClick={onStartTour}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-sm font-semibold transition ${
+              className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold transition ${
                 isLight
-                  ? "border-slate-200 text-slate-600 hover:border-sky-300 hover:text-sky-700"
+                  ? "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600"
                   : "border-white/10 text-slate-300 hover:border-sky-300/40 hover:text-sky-200"
               }`}
               title="Recorrido guiado por esta pantalla"
@@ -213,7 +221,7 @@ function PortalAccountMenu({ isLight }: { isLight: boolean }) {
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className={`group inline-flex h-10 items-center gap-1 rounded-full border p-1 pr-2 transition focus:outline-none focus:ring-2 focus:ring-[#1f89f6]/30 ${
+        className={`group inline-flex h-10 items-center gap-1 rounded-full border p-1 pr-2 transition focus:outline-none focus:ring-2 focus:ring-[#0166ff]/30 ${
           isLight
             ? "border-slate-200 bg-white text-slate-600 shadow-sm hover:border-sky-300 hover:text-sky-700"
             : "border-white/10 bg-white/[0.05] text-slate-200 hover:border-sky-300/40 hover:bg-white/[0.09]"
@@ -223,9 +231,9 @@ function PortalAccountMenu({ isLight }: { isLight: boolean }) {
         aria-haspopup="menu"
         title={user ? user.name : "Ingresar"}
       >
-        <span className={`relative grid h-8 w-8 place-items-center rounded-full ${user ? "bg-[#1f89f6] text-white" : isLight ? "bg-slate-100 text-slate-600" : "bg-white/10 text-slate-200"}`}>
+        <span className={`relative grid h-8 w-8 place-items-center rounded-full ${user ? "bg-[#0166ff] text-white" : isLight ? "bg-slate-100 text-slate-600" : "bg-white/10 text-slate-200"}`}>
           <UserRound className="h-[18px] w-[18px]" strokeWidth={2.2} />
-          {user ? <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#0d1b2a]" /> : null}
+          {user ? <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#0b2549]" /> : null}
         </span>
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
@@ -233,8 +241,8 @@ function PortalAccountMenu({ isLight }: { isLight: boolean }) {
       {open ? (
         <div
           role="menu"
-          className={`absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border shadow-[0_18px_45px_rgba(15,23,42,0.18)] ${
-            isLight ? "border-slate-200 bg-white" : "border-white/10 bg-[#0d1b2a]"
+          className={`absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border shadow-[0_18px_45px_rgba(9,35,76,0.18)] ${
+            isLight ? "border-slate-200 bg-white" : "border-white/10 bg-[#0b2549]"
           }`}
         >
           <div className={`border-b px-4 py-3.5 ${isLight ? "border-slate-100" : "border-white/10"}`}>
@@ -317,10 +325,19 @@ function NavLink({
   /** Ancla del recorrido guiado ([data-tour]). */
   dataTour?: string;
 }) {
-  const base = "rounded-lg px-3 py-2 text-sm font-medium transition";
+  // Pildora de Applaza: hover con tinte azul y el activo en azul con una barra
+  // de 3px abajo, en lugar del fondo gris.
+  const base = "relative inline-flex h-10 items-center rounded-full px-3.5 text-[14.5px] font-semibold transition";
   if (active) {
     return (
-      <Link href={href} data-tour={dataTour} className={`${base} ${isLight ? "bg-slate-100 text-slate-900" : "bg-white/[0.08] text-white"}`}>
+      <Link
+        href={href}
+        data-tour={dataTour}
+        aria-current="page"
+        className={`${base} after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-[3px] after:rounded-full after:content-[''] ${
+          isLight ? "text-sky-600 after:bg-sky-600" : "text-white after:bg-civic-sky"
+        }`}
+      >
         {label}
       </Link>
     );
@@ -329,7 +346,7 @@ function NavLink({
     <Link
       href={href}
       data-tour={dataTour}
-      className={`${base} ${isLight ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900" : "text-slate-400 hover:bg-white/[0.06] hover:text-white"}`}
+      className={`${base} ${isLight ? "text-slate-700 hover:bg-sky-50 hover:text-sky-600" : "text-slate-300 hover:bg-white/[0.06] hover:text-white"}`}
     >
       {label}
     </Link>
@@ -375,34 +392,34 @@ export function PortalFooter({ isLight }: { isLight: boolean }) {
 }
 
 export function pageClass(isLight: boolean) {
-  return isLight ? "min-h-screen bg-[#f8fbff] text-slate-900" : "min-h-screen bg-[#06121f] text-slate-100";
+  return isLight ? "min-h-screen bg-[#f5f8fe] text-slate-900" : "min-h-screen bg-[#05162f] text-slate-100";
 }
 
 export function iconControlClass(isLight: boolean) {
-  return `inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+  return `inline-flex h-10 w-10 items-center justify-center rounded-full border transition ${
     isLight
-      ? "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+      ? "border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600"
       : "border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
   }`;
 }
 
 export function ghostButtonClass(isLight: boolean) {
-  return `inline-flex h-9 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition ${
+  return `inline-flex h-10 items-center justify-center gap-2 rounded-full border px-4 text-sm font-semibold transition ${
     isLight
-      ? "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900"
+      ? "border-[#c8d8ea] bg-white text-slate-700 hover:bg-[#f5f9ff] hover:text-sky-600"
       : "border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08]"
   }`;
 }
 
 export function panelClass(isLight: boolean) {
   return `rounded-2xl border p-6 md:p-7 ${
-    isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0d1b2a]"
+    isLight ? "border-slate-200 bg-white shadow-card" : "border-white/10 bg-[#0b2549]"
   }`;
 }
 
 export function sectionTitleClass(isLight: boolean) {
-  return `mt-4 font-display text-[1.75rem] font-extrabold leading-tight tracking-[-0.025em] md:text-3xl ${
-    isLight ? "text-slate-900" : "text-white"
+  return `mt-4 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.015em] md:text-3xl ${
+    isLight ? "text-slate-950" : "text-white"
   }`;
 }
 
@@ -410,22 +427,27 @@ export function bodyTextClass(isLight: boolean) {
   return `mt-3 text-sm leading-6 ${isLight ? "text-slate-600" : "text-slate-400"}`;
 }
 
+/**
+ * Eyebrow de Applaza: mayusculas en azul con la "hoja" amarilla del isotipo
+ * adelante. La hoja reemplaza al icono que traen algunos eyebrows (se oculta),
+ * para que no compitan dos marcas en la misma linea.
+ */
 export function eyebrowClass(isLight: boolean) {
-  return `inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-    isLight ? "text-slate-500" : "text-slate-400"
+  return `inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.12em] before:h-3 before:w-[22px] before:shrink-0 before:-rotate-[8deg] before:rounded-[12px_2px_12px_2px] before:bg-civic-amber before:content-[''] [&>svg]:hidden ${
+    isLight ? "text-sky-600" : "text-sky-200"
   }`;
 }
 
 export function primaryButtonClass() {
   // text-[#ffffff] y no text-white: la regla global `html.urban-light .text-white`
   // de globals.css pisaria el color y dejaria el texto azul marino sobre azul.
-  return "inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-civic-blue-deep px-6 text-sm font-semibold text-[#ffffff] shadow-[0_10px_30px_rgba(13,111,224,0.28)] transition hover:bg-[#0a5cbd]";
+  return "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-civic-blue px-6 text-sm font-bold text-[#ffffff] transition hover:bg-civic-blue-deep";
 }
 
 export function secondaryButtonClass(isLight: boolean) {
-  return `inline-flex h-12 items-center justify-center gap-2 rounded-xl border px-6 text-sm font-semibold transition ${
+  return `inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-sm font-bold transition ${
     isLight
-      ? "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:shadow-card"
+      ? "border-[#c8d8ea] bg-white text-slate-800 hover:bg-[#f5f9ff] hover:text-sky-600"
       : "border-white/10 bg-white/[0.05] text-slate-100 hover:bg-white/[0.09]"
   }`;
 }
@@ -433,7 +455,7 @@ export function secondaryButtonClass(isLight: boolean) {
 export function cardClass(isLight: boolean) {
   return `rounded-2xl border p-4 text-left transition duration-200 ${
     isLight
-      ? "border-slate-200/80 bg-white hover:border-slate-300 hover:shadow-card-hover"
+      ? "border-slate-200 bg-white shadow-card hover:-translate-y-0.5 hover:border-[#9bc9ff] hover:shadow-card-hover"
       : "border-white/10 bg-white/[0.03] hover:border-sky-300/25 hover:bg-white/[0.05]"
   }`;
 }
@@ -441,8 +463,8 @@ export function cardClass(isLight: boolean) {
 export function searchWrapClass(isLight: boolean) {
   return `flex h-11 items-center gap-2.5 rounded-xl border px-3.5 transition focus-within:ring-2 ${
     isLight
-      ? "border-slate-200 bg-white focus-within:border-civic-blue focus-within:ring-civic-blue/15"
-      : "border-white/10 bg-[#06121f] focus-within:border-sky-300/50 focus-within:ring-sky-300/10"
+      ? "border-[#c9d8ec] bg-white focus-within:border-civic-blue focus-within:ring-civic-blue/15"
+      : "border-white/10 bg-[#05162f] focus-within:border-sky-300/50 focus-within:ring-sky-300/10"
   }`;
 }
 
@@ -453,19 +475,19 @@ export function searchInputClass(isLight: boolean) {
 }
 
 export function labelClass(isLight: boolean) {
-  return `mb-2 block text-sm font-semibold ${isLight ? "text-slate-700" : "text-slate-300"}`;
+  return `mb-2 block text-[13px] font-semibold ${isLight ? "text-slate-700" : "text-slate-300"}`;
 }
 
 export function chipClass(isLight: boolean) {
-  return `rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+  return `rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
     isLight
-      ? "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+      ? "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600"
       : "border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]"
   }`;
 }
 
 export function activeChipClass(isLight: boolean) {
-  return `rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
-    isLight ? "border-civic-blue-deep bg-civic-blue-deep text-[#ffffff]" : "border-sky-300/40 bg-sky-300/15 text-sky-100"
+  return `rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+    isLight ? "border-civic-blue bg-civic-blue text-[#ffffff]" : "border-sky-300/40 bg-sky-300/15 text-sky-100"
   }`;
 }
