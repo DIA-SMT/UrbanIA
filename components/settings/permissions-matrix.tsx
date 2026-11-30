@@ -172,7 +172,7 @@ export function PermissionsMatrix({ roles, matrizInicial }: Props) {
                 <button
                   type="button"
                   onClick={() => setRevisando(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1f89f6] px-3.5 py-2 text-sm font-bold text-white transition-transform duration-150 ease-out hover:bg-[#0066ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 active:scale-[0.97]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0166ff] px-3.5 py-2 text-sm font-bold text-white transition-transform duration-150 ease-out hover:bg-[#0047c2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 active:scale-[0.97]"
                 >
                   Revisar y guardar
                 </button>
@@ -226,7 +226,7 @@ export function PermissionsMatrix({ roles, matrizInicial }: Props) {
                   type="button"
                   onClick={guardar}
                   disabled={guardando}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1f89f6] px-4 py-2 text-sm font-bold text-white transition-transform duration-150 ease-out hover:bg-[#0066ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 active:scale-[0.97] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0166ff] px-4 py-2 text-sm font-bold text-white transition-transform duration-150 ease-out hover:bg-[#0047c2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 active:scale-[0.97] disabled:opacity-60"
                 >
                   {guardando ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <ShieldCheck aria-hidden className="h-4 w-4" />}
                   {guardando ? "Guardando…" : "Confirmar y guardar"}
@@ -290,7 +290,7 @@ function ModuloFilas({
                     checked={activo}
                     disabled={deshabilitado}
                     onChange={() => onToggle(role, permission.key)}
-                    className="h-4 w-4 cursor-pointer rounded border-slate-300 text-[#1f89f6] transition-transform duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:scale-[0.92] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:bg-transparent"
+                    className="h-4 w-4 cursor-pointer rounded border-slate-300 text-[#0166ff] transition-transform duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:scale-[0.92] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:bg-transparent"
                   />
                   <span className="sr-only">
                     {permission.label} para {roleLabels[role]}
@@ -301,7 +301,7 @@ function ModuloFilas({
                       entero en el panel de confirmación. */}
                   <span
                     aria-hidden
-                    className={`h-1.5 w-1.5 rounded-full ${modificado ? "bg-[#1f89f6]" : "bg-transparent"}`}
+                    className={`h-1.5 w-1.5 rounded-full ${modificado ? "bg-[#0166ff]" : "bg-transparent"}`}
                   />
                 </label>
               </td>

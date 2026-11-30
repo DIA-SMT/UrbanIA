@@ -129,7 +129,7 @@ export function NormsBoard({
                   </Link>
                   <Link
                     href={`/normas/${reform.id}/nueva`}
-                    className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-3 text-sm font-bold text-white"
+                    className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-3 text-sm font-bold text-white"
                   >
                     <Plus className="h-4 w-4" />
                     Nueva norma
@@ -194,7 +194,7 @@ export function NormsBoard({
               canEdit && !reform.norms.length ? (
                 <Link
                   href={`/normas/${reform.id}/nueva`}
-                  className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
+                  className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
                 >
                   <Plus className="h-4 w-4" />
                   Redactar la primera norma
@@ -267,7 +267,7 @@ function NormCard({ reformId, norm, canEdit }: { reformId: string; norm: NormLis
 
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <Anchor className="h-3.5 w-3.5 text-[#1f89f6]" />
+              <Anchor className="h-3.5 w-3.5 text-[#0166ff]" />
               {norm.anchorCount} {norm.anchorCount === 1 ? "artículo viejo relacionado" : "artículos viejos relacionados"}
             </span>
           </div>
@@ -308,7 +308,7 @@ function NormCard({ reformId, norm, canEdit }: { reformId: string; norm: NormLis
             </div>
             <Link
               href={`/normas/${reformId}/${norm.id}`}
-              className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2 text-sm font-bold text-white"
+              className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2 text-sm font-bold text-white"
             >
               Abrir norma
               <ArrowRight className="h-4 w-4" />

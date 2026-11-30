@@ -102,7 +102,7 @@ export function HearingsBoard({
             <div className="flex flex-wrap items-center gap-2" data-tour={canCreate ? "acciones" : undefined}>
               {canCreate ? (
                 <>
-                  <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-3 text-sm font-black text-white">
+                  <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-3 text-sm font-bold text-white">
                     <Plus className="h-4 w-4" />
                     Nueva audiencia
                   </Link>
@@ -177,7 +177,7 @@ export function HearingsBoard({
             }
             action={
               canCreate && isLive && !hearings.length ? (
-                <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-black text-white">
+                <Link href="/audiencias/nueva" className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white">
                   <Plus className="h-4 w-4" />
                   Nueva audiencia
                 </Link>

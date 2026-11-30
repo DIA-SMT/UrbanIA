@@ -85,7 +85,7 @@ export function OldCodeBlock({
     <div>
       <div className="mb-3 flex items-center justify-between">
         <p className="inline-flex items-center gap-2 text-sm font-bold text-slate-300">
-          <BookOpenCheck className="h-4 w-4 text-[#1f89f6]" />
+          <BookOpenCheck className="h-4 w-4 text-[#0166ff]" />
           CPU 2014 · Ordenanza vigente
         </p>
         <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.06] px-2.5 py-1 text-xs font-semibold text-sky-200">

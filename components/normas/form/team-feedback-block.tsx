@@ -211,7 +211,7 @@ export function TeamFeedbackBlock({
               onClick={publish}
               disabled={!body.trim() || !actor || posting}
               title={!actor ? "Iniciá sesión para publicar" : undefined}
-              className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+              className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
             >
               {posting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               Publicar devolución

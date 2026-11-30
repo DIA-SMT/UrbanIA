@@ -58,7 +58,7 @@ export function AnalysisBlock({
   if (!active) {
     return (
       <div className="rounded-xl border border-dashed border-white/15 p-6 text-center">
-        <Sparkles className="mx-auto h-7 w-7 text-[#1f89f6]" />
+        <Sparkles className="mx-auto h-7 w-7 text-[#0166ff]" />
         <p className="mt-3 text-sm font-bold text-slate-200">Comparar con el código viejo</p>
         <p className="mx-auto mt-1.5 max-w-md text-sm leading-6 text-slate-400">
           La IA busca en el CPU 2014 los artículos que la norma formalizada toca, marca la relación de cada uno (modifica, deroga, reemplaza, refiere o posible conflicto) y produce las recomendaciones y los conflictos. El equipo revisa cada anclaje.
@@ -69,7 +69,7 @@ export function AnalysisBlock({
             onClick={onGenerate}
             disabled={!canGenerate}
             title={!canGenerate ? "Formalizá la norma primero" : undefined}
-            className="urban-button mt-5 inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="urban-button mt-5 inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Sparkles className="h-4 w-4" />
             Comparar con el código viejo

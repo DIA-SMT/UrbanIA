@@ -53,7 +53,7 @@ export default async function ForoPage({ searchParams }: PageProps) {
         <div className="flex items-center gap-2">
           <PageTour tourId="foro" steps={FORO_TOUR} />
           {canCreate ? (
-            <Link href="/foro/nuevo" data-tour="foro-nuevo" className="urban-button flex items-center gap-2 rounded-xl bg-[#1f89f6] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)] hover:bg-[#087bec]">
+            <Link href="/foro/nuevo" data-tour="foro-nuevo" className="urban-button flex items-center gap-2 rounded-full bg-[#0166ff] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0047c2]">
               <Plus className="h-4 w-4" />
               Nuevo debate
             </Link>

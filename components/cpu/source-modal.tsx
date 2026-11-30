@@ -54,11 +54,11 @@ export function SourceModal({
       aria-label={heading}
     >
       <div
-        className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(2,6,23,0.4)] dark:border-white/10 dark:bg-[#0d1b2a]"
+        className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(2,6,23,0.4)] dark:border-white/10 dark:bg-[#0b2549]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex shrink-0 items-start gap-3 border-b border-slate-200 p-4 dark:border-white/10">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-[#1f89f6] dark:bg-sky-400/10">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-[#0166ff] dark:bg-sky-400/10">
             <ScrollText className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -94,7 +94,7 @@ export function SourceModal({
             {located.match ? (
               <mark
                 ref={markRef}
-                className="rounded-sm bg-[#f6d500]/40 px-1 text-slate-900 dark:bg-[#f6d500]/25 dark:text-amber-50"
+                className="rounded-sm bg-[#f4dc00]/40 px-1 text-slate-900 dark:bg-[#f4dc00]/25 dark:text-amber-50"
               >
                 {located.match}
               </mark>

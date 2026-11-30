@@ -20,7 +20,7 @@ export function ArticleCitation({ citation, title }: { citation: ProjectCitedArt
         </span>
         <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />
       </div>
-      <p className="mt-2 border-l-2 border-[#f6d500] pl-3 text-[13px] italic leading-6 text-slate-600 dark:text-slate-300">
+      <p className="mt-2 border-l-2 border-[#f4dc00] pl-3 text-[13px] italic leading-6 text-slate-600 dark:text-slate-300">
         “{citation.quote}”
       </p>
     </Link>

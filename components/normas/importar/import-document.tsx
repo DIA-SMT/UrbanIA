@@ -362,7 +362,7 @@ export function ImportDocument({
 
       {phase === "idle" ? (
         <section className="urban-card rounded-lg p-6 text-center lg:p-10">
-          <FileUp className="mx-auto h-8 w-8 text-[#1f89f6]" />
+          <FileUp className="mx-auto h-8 w-8 text-[#0166ff]" />
           <h2 className="mt-4 text-xl font-black text-white">Elegí el PDF</h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
             Solo PDF, hasta 30 MB. El archivo se guarda como evidencia del expediente.
@@ -381,7 +381,7 @@ export function ImportDocument({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="urban-button mt-6 inline-flex items-center gap-2 rounded-md bg-civic-blue px-5 py-3 text-sm font-black text-white"
+            className="urban-button mt-6 inline-flex items-center gap-2 rounded-full bg-civic-blue px-5 py-3 text-sm font-bold text-white"
           >
             <Upload className="h-4 w-4" />
             Seleccionar PDF
@@ -391,7 +391,7 @@ export function ImportDocument({
 
       {phase === "subiendo" || phase === "extrayendo" || phase === "analizando" || phase === "creando" ? (
         <section className="urban-card rounded-lg p-6 text-center lg:p-10">
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#1f89f6]" />
+          <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#0166ff]" />
           <h2 className="mt-4 text-xl font-black text-white">
             {phase === "subiendo" ? `Subiendo el PDF… ${progress}%` : null}
             {phase === "extrayendo" ? "Extrayendo el texto…" : null}
@@ -474,7 +474,7 @@ export function ImportDocument({
             <section className="urban-card rounded-lg p-4 lg:p-5">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <p className="inline-flex items-center gap-2 text-sm font-black text-white">
-                  <Sparkles className="h-4 w-4 text-[#1f89f6]" />
+                  <Sparkles className="h-4 w-4 text-[#0166ff]" />
                   Propuestas detectadas
                 </p>
                 <span className="rounded-md bg-white/[0.06] px-2.5 py-1 text-xs font-black text-sky-200">
@@ -496,7 +496,7 @@ export function ImportDocument({
                           type="checkbox"
                           checked={item.accepted}
                           onChange={(event) => patchItem(index, { accepted: event.target.checked })}
-                          className="h-4 w-4 accent-[#1f89f6]"
+                          className="h-4 w-4 accent-[#0166ff]"
                         />
                         {item.accepted ? "Se va a crear" : "Descartada"}
                       </label>
@@ -553,7 +553,7 @@ export function ImportDocument({
 
                       <div>
                         <Label>Cita textual del PDF</Label>
-                        <p className="mt-1.5 border-l-2 border-[#f6d500] pl-2 text-xs italic leading-5 text-slate-300">
+                        <p className="mt-1.5 border-l-2 border-[#f4dc00] pl-2 text-xs italic leading-5 text-slate-300">
                           “{item.evidenceQuote}”
                         </p>
                         <p className="mt-1 text-[10px] text-slate-600">
@@ -605,7 +605,7 @@ export function ImportDocument({
             <button
               type="button"
               onClick={confirm}
-              className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-5 py-3 text-sm font-black text-white"
+              className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-5 py-3 text-sm font-bold text-white"
             >
               <CheckCircle2 className="h-4 w-4" />
               {accepted.length
@@ -674,7 +674,7 @@ export function ImportDocument({
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <Link
               href={`/normas/${reformId}`}
-              className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-black text-white"
+              className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
             >
               Volver al código
             </Link>

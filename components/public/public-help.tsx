@@ -34,7 +34,7 @@ export function PublicHelp() {
         </Link>
 
         <header className="mt-4">
-          <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1f89f6]">Centro de ayuda</p>
+          <p className="text-xs font-black uppercase tracking-[0.14em] text-[#0166ff]">Centro de ayuda</p>
           <h1 className={`mt-1 text-2xl font-black leading-tight md:text-3xl ${isLight ? "text-slate-900" : "text-white"}`}>
             Cómo usar el portal
           </h1>
@@ -54,7 +54,7 @@ export function PublicHelp() {
 
         <section
           className={`mt-10 rounded-2xl border p-6 ${
-            isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0d1b2a]"
+            isLight ? "border-slate-200/80 bg-white shadow-card" : "border-white/10 bg-[#0b2549]"
           }`}
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -69,7 +69,7 @@ export function PublicHelp() {
             </div>
             <Link
               href="/ingresar"
-              className="urban-button inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#1f89f6] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)] hover:bg-[#087bec]"
+              className="urban-button inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0166ff] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0047c2]"
             >
               <KeyRound className="h-4 w-4" />
               Ingresar

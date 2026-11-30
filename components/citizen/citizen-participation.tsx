@@ -816,7 +816,7 @@ function ContactComposer({ contribution, onClose }: { contribution: CitizenContr
           href={gmailUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-md bg-[#1f89f6] px-3 py-2 text-xs font-black text-white transition hover:bg-[#087bec]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0166ff] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0047c2]"
         >
           <ArrowUpRight className="h-3.5 w-3.5" />
           Abrir en Gmail

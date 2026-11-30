@@ -161,7 +161,7 @@ export function AudioAnalysisPanel({ hearingId, media }: { hearingId: string; me
               type="button"
               onClick={analyze}
               disabled={running}
-              className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-black text-white disabled:opacity-60"
+              className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60"
             >
               {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
               {running

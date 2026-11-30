@@ -152,7 +152,7 @@ function LegalDialog({
    */
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#08121f]/60 p-4 text-left backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#061630]/60 p-4 text-left backdrop-blur-[2px]"
       onMouseDown={(event) => {
         // mouseDown y no click: con click, arrastrar una selección de texto desde
         // adentro y soltar afuera cerraba el recuadro y se perdía la lectura.
@@ -165,7 +165,7 @@ function LegalDialog({
         aria-modal="true"
         aria-labelledby={tituloId}
         className={`flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border shadow-[0_24px_60px_rgba(2,6,23,0.35)] ${
-          isLight ? "border-slate-200 bg-white" : "border-white/10 bg-[#0d1b2a]"
+          isLight ? "border-slate-200 bg-white" : "border-white/10 bg-[#0b2549]"
         }`}
       >
         <div className={`shrink-0 border-b px-5 pt-4 ${isLight ? "border-slate-200" : "border-white/10"}`}>
@@ -255,7 +255,7 @@ function LegalDialog({
               className={`pointer-events-none sticky bottom-0 -mt-10 h-10 ${
                 isLight
                   ? "bg-gradient-to-t from-white to-transparent"
-                  : "bg-gradient-to-t from-[#0d1b2a] to-transparent"
+                  : "bg-gradient-to-t from-[#0b2549] to-transparent"
               }`}
             />
           </div>

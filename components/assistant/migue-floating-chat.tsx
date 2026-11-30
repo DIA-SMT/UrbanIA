@@ -552,9 +552,9 @@ export function MigueFloatingChat({
       {isOpen ? (
         <section
           style={panelStyle}
-          className="flex max-h-[calc(100dvh-10rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(2,6,23,0.35)] dark:border-white/10 dark:bg-[#0d1b2a]"
+          className="flex max-h-[calc(100dvh-10rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(2,6,23,0.35)] dark:border-white/10 dark:bg-[#0b2549]"
         >
-          <div className="flex shrink-0 items-center gap-3 bg-gradient-to-br from-[#35aeea] via-[#1f89f6] to-[#0d6fe0] p-4">
+          <div className="flex shrink-0 items-center gap-3 bg-gradient-to-br from-[#2db0ff] via-[#0166ff] to-[#0047c2] p-4">
             <span className="migue-launcher-avatar">
               <Image
                 src="/migue/migue-cara.png"
@@ -600,7 +600,7 @@ export function MigueFloatingChat({
               </p>
               <Link
                 href="/ingresar"
-                className="urban-button mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1f89f6] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0066ff]"
+                className="urban-button mt-4 inline-flex items-center gap-2 rounded-full bg-[#0166ff] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0047c2]"
               >
                 Ingresar con Cidituc
               </Link>
@@ -633,7 +633,7 @@ export function MigueFloatingChat({
                   message.role === "user" ? (
                     <div
                       key={`user-${index}-${message.content.slice(0, 16)}`}
-                      className="ml-8 rounded-2xl rounded-br-md bg-[#1f89f6] px-4 py-3 shadow-[0_6px_16px_rgba(31,137,246,0.25)]"
+                      className="ml-8 rounded-2xl rounded-br-md bg-[#0166ff] px-4 py-3 shadow-[0_6px_16px_rgba(1,102,255,0.25)]"
                     >
                       <p className="text-sm leading-6 text-white">{message.content}</p>
                       {message.attachmentName ? (
@@ -749,7 +749,7 @@ export function MigueFloatingChat({
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#1f89f6] text-white shadow-[0_6px_16px_rgba(31,137,246,0.35)] transition hover:bg-[#087bec] disabled:cursor-not-allowed disabled:opacity-60"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0166ff] text-white shadow-[0_6px_16px_rgba(1,102,255,0.35)] transition hover:bg-[#0047c2] disabled:cursor-not-allowed disabled:opacity-60"
                 aria-label="Enviar consulta a Migue"
               >
                 <Send className="h-4 w-4" />

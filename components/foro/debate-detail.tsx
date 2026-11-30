@@ -195,7 +195,7 @@ function AnalysisSection({
     <section className="surface-panel mt-4 p-5" aria-label="Análisis de Migue">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-sm font-black text-slate-950 dark:text-white">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sky-50 text-[#1f89f6] dark:bg-sky-400/10">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sky-50 text-[#0166ff] dark:bg-sky-400/10">
             <Sparkles className="h-4 w-4" aria-hidden />
           </span>
           Análisis de Migue
@@ -264,7 +264,7 @@ function ReportList({ title, items, emptyText }: { title: string; items: string[
       <ul className="mt-1.5 space-y-1.5">
         {items.map((item, index) => (
           <li key={index} className="flex gap-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-            <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#1f89f6]" />
+            <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#0166ff]" />
             {item}
           </li>
         ))}
@@ -411,7 +411,7 @@ function Composer({ debateId, onSubmit }: { debateId: string; onSubmit: (action:
         <button
           type="submit"
           disabled={busy}
-          className="rounded-xl bg-[#1f89f6] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)] transition hover:bg-[#087bec] active:scale-[0.97] disabled:opacity-60"
+          className="rounded-full bg-[#0166ff] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0047c2] active:scale-[0.97] disabled:opacity-60"
         >
           {busy ? "Publicando..." : "Publicar"}
         </button>

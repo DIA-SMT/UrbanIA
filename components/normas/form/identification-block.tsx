@@ -81,7 +81,7 @@ export function IdentificationBlock({
                 disabled={disabled}
                 onClick={() => onToggleArea(area)}
                 className={`rounded-md border px-3 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                  active ? "border-[#1f89f6] bg-civic-blue/15 text-sky-100" : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-slate-200"
+                  active ? "border-[#0166ff] bg-civic-blue/15 text-sky-100" : "border-white/10 bg-white/[0.02] text-slate-400 hover:text-slate-200"
                 }`}
               >
                 {materiaLabels[area]}

@@ -35,7 +35,7 @@ export function HearingCard({ hearing }: { hearing: HearingListItem }) {
 
       {hearing.reformCode ? (
         <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-400">
-          <Scale className="h-3.5 w-3.5 text-[#1f89f6]" />
+          <Scale className="h-3.5 w-3.5 text-[#0166ff]" />
           <span className="truncate">
             {hearing.reformCode}
             {hearing.reformTitle ? ` · ${hearing.reformTitle}` : ""}
@@ -43,23 +43,23 @@ export function HearingCard({ hearing }: { hearing: HearingListItem }) {
         </p>
       ) : hearing.topic ? (
         <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-400">
-          <MessageSquareText className="h-3.5 w-3.5 text-[#1f89f6]" />
+          <MessageSquareText className="h-3.5 w-3.5 text-[#0166ff]" />
           <span className="truncate">{hearing.topic}</span>
         </p>
       ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/8 pt-3 text-xs text-slate-400">
         <span className="inline-flex items-center gap-1.5">
-          <Anchor className="h-3.5 w-3.5 text-[#1f89f6]" />
+          <Anchor className="h-3.5 w-3.5 text-[#0166ff]" />
           {hearing.matchCount} {hearing.matchCount === 1 ? "macheo" : "macheos"}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Users className="h-3.5 w-3.5 text-[#1f89f6]" />
+          <Users className="h-3.5 w-3.5 text-[#0166ff]" />
           {hearing.participantCount} {hearing.participantCount === 1 ? "participante" : "participantes"}
         </span>
         {hearing.location ? (
           <span className="inline-flex min-w-0 items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-[#1f89f6]" />
+            <MapPin className="h-3.5 w-3.5 text-[#0166ff]" />
             <span className="truncate">{hearing.location}</span>
           </span>
         ) : null}

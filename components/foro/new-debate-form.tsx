@@ -158,7 +158,7 @@ export function NewDebateForm({ linkable }: { linkable: LinkableItems }) {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-xl bg-[#1f89f6] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)] transition hover:bg-[#087bec] active:scale-[0.97] disabled:opacity-60"
+          className="rounded-full bg-[#0166ff] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0047c2] active:scale-[0.97] disabled:opacity-60"
         >
           {busy ? "Creando..." : "Abrir debate"}
         </button>

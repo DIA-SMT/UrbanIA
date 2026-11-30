@@ -53,7 +53,7 @@ export default async function SeguridadPage() {
           return (
             <article key={policy.title} className="surface-panel p-5">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-[#1f89f6] dark:bg-sky-400/10">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-[#0166ff] dark:bg-sky-400/10">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="text-sm font-black text-slate-950 dark:text-white">{policy.title}</h3>
@@ -65,7 +65,7 @@ export default async function SeguridadPage() {
 
         <article className="surface-panel p-5">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-[#1f89f6] dark:bg-sky-400/10">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-[#0166ff] dark:bg-sky-400/10">
               <Lock className="h-5 w-5" />
             </span>
             <h3 className="text-sm font-black text-slate-950 dark:text-white">Estados de cuenta</h3>

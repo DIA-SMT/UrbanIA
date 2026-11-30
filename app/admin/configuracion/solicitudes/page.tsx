@@ -35,7 +35,7 @@ export default async function SolicitudesPage() {
 
       {!cidituc.enabled ? (
         <div className="mb-4 flex items-start gap-3 rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-400/30 dark:bg-sky-400/10">
-          <Fingerprint className="mt-0.5 h-5 w-5 shrink-0 text-[#1f89f6] dark:text-sky-200" />
+          <Fingerprint className="mt-0.5 h-5 w-5 shrink-0 text-[#0166ff] dark:text-sky-200" />
           <div>
             <p className="text-sm font-bold text-sky-900 dark:text-sky-100">La bandeja se activa con la integración Cidituc</p>
             <p className="mt-1 text-xs leading-5 text-sky-800/80 dark:text-sky-200/80">

@@ -36,7 +36,7 @@ export function CpuConsultation({ data }: { data: NormativeExplorerData }) {
           </div>
         </div>
 
-        <div className="mt-5 inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#0d1b2a]">
+        <div className="mt-5 inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#0b2549]">
           <TabButton active={tab === "consulta"} onClick={() => setTab("consulta")} icon={MessagesSquare} label="Consulta" />
           <TabButton active={tab === "articulos"} onClick={() => setTab("articulos")} icon={BookOpen} label="Artículos del Código" />
         </div>
@@ -70,7 +70,7 @@ function TabButton({
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${
         active
-          ? "bg-[#1f89f6] text-white shadow-[0_8px_24px_rgba(31,137,246,0.22)]"
+          ? "bg-[#0166ff] text-white shadow-[0_8px_24px_rgba(1,102,255,0.22)]"
           : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
       }`}
     >

@@ -361,7 +361,7 @@ export function NormEditor({
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
+                className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white"
               >
                 <PenLine className="h-4 w-4" />
                 Editar norma
@@ -502,7 +502,7 @@ export function NormEditor({
       {/* La barra de acciones es del modo edicion: en lectura no hay que guardar
           nada y sus botones solo confundirian. */}
       {canEdit && editing ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#07111d]/95 px-4 py-3 backdrop-blur lg:pl-[260px]">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#05162f]/95 px-4 py-3 backdrop-blur lg:pl-[260px]">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 text-xs text-slate-400">
               {error ? (
@@ -546,7 +546,7 @@ export function NormEditor({
                 type="button"
                 onClick={() => finalize("final")}
                 disabled={saving || !canDraft}
-                className="urban-button inline-flex items-center gap-2 rounded-md bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+                className="urban-button inline-flex items-center gap-2 rounded-full bg-civic-blue px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 Guardar norma

@@ -112,7 +112,7 @@ export function CpuConversationList({
                 return (
                   <div
                     key={conversation.id}
-                    className="rounded-lg border border-sky-300 bg-white p-2 dark:border-sky-400/30 dark:bg-[#0d1b2a]"
+                    className="rounded-lg border border-sky-300 bg-white p-2 dark:border-sky-400/30 dark:bg-[#0b2549]"
                   >
                     <input
                       ref={editInputRef}
@@ -128,13 +128,13 @@ export function CpuConversationList({
                         }
                       }}
                       maxLength={120}
-                      className="w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm font-bold text-slate-800 outline-none focus:border-[#1f89f6] dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-100"
+                      className="w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm font-bold text-slate-800 outline-none focus:border-[#0166ff] dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-100"
                     />
                     <div className="mt-2 flex items-center justify-end gap-1">
                       <button
                         type="button"
                         onClick={commitEditing}
-                        className="grid h-7 w-7 place-items-center rounded-md bg-[#1f89f6] text-white hover:bg-[#087bec]"
+                        className="grid h-7 w-7 place-items-center rounded-md bg-[#0166ff] text-white hover:bg-[#0047c2]"
                         title="Guardar nombre"
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -248,7 +248,7 @@ function ViewTab({ active, label, onClick }: { active: boolean; label: string; o
       type="button"
       onClick={onClick}
       className={`rounded-md px-2 py-1.5 text-xs font-bold transition ${
-        active ? "bg-white text-sky-700 shadow-sm dark:bg-[#0d1b2a] dark:text-sky-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
+        active ? "bg-white text-sky-700 shadow-sm dark:bg-[#0b2549] dark:text-sky-200" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
       }`}
     >
       {label}

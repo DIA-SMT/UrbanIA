@@ -127,7 +127,7 @@ export function AnswerFeedback({ question, answer, sourceReference, model, initi
             type="button"
             onClick={() => submit("down", { reason, comment: comment.trim() })}
             disabled={sending}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#1f89f6] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#087bec] disabled:opacity-60"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#0166ff] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0047c2] disabled:opacity-60"
           >
             {sending ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
             Enviar

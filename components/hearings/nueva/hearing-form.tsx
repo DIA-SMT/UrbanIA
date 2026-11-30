@@ -166,7 +166,7 @@ export function HearingForm({
         type="button"
         onClick={submit}
         disabled={!canSubmit}
-        className="urban-button mt-6 inline-flex items-center gap-2 rounded-md bg-civic-blue px-5 py-3 text-sm font-black text-white disabled:cursor-not-allowed disabled:opacity-50"
+        className="urban-button mt-6 inline-flex items-center gap-2 rounded-full bg-civic-blue px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
       >
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         {saving ? "Creando la ficha..." : "Crear y continuar"}

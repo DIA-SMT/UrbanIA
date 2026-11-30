@@ -128,7 +128,7 @@ export default async function MigueStatsPage({ searchParams }: PageProps) {
                 return (
                   <div
                     key={entry.day}
-                    className="group relative flex-1 rounded-t bg-[#1f89f6]"
+                    className="group relative flex-1 rounded-t bg-[#0166ff]"
                     style={{ height: `${height}%`, minWidth: "6px" }}
                     title={`${entry.day} · ${entry.total} consulta${entry.total === 1 ? "" : "s"}, ${entry.unanswered} sin respuesta`}
                   >
@@ -208,7 +208,7 @@ export default async function MigueStatsPage({ searchParams }: PageProps) {
                     ) : null}
                     <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/[0.07]">
                       <div
-                        className="h-full rounded-full bg-[#1f89f6]"
+                        className="h-full rounded-full bg-[#0166ff]"
                         style={{ width: `${topCitations === 0 ? 0 : Math.round((entry.citations / topCitations) * 100)}%` }}
                       />
                     </div>

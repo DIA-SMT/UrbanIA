@@ -19,9 +19,9 @@ export function OriginBlock({ attachments }: { attachments: ProjectAttachmentVie
   if (!origins.length) return null;
 
   return (
-    <section className="urban-card rounded-lg border-l-2 border-l-[#f6d500] p-4 lg:p-5">
+    <section className="urban-card rounded-lg border-l-2 border-l-[#f4dc00] p-4 lg:p-5">
       <p className="inline-flex items-center gap-2 text-sm font-black text-white">
-        <FileText className="h-4 w-4 text-[#1f89f6]" />
+        <FileText className="h-4 w-4 text-[#0166ff]" />
         Origen de esta norma
       </p>
       <p className="mt-1 text-xs leading-5 text-slate-500">
@@ -54,7 +54,7 @@ export function OriginBlock({ attachments }: { attachments: ProjectAttachmentVie
             </div>
 
             {origin.excerpt ? (
-              <p className="mt-2 border-l-2 border-[#f6d500] pl-2 text-xs italic leading-5 text-slate-300">
+              <p className="mt-2 border-l-2 border-[#f4dc00] pl-2 text-xs italic leading-5 text-slate-300">
                 “{origin.excerpt}”
               </p>
             ) : null}
