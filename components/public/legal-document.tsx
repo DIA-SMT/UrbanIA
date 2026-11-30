@@ -44,7 +44,7 @@ export function LegalDocumentPage({ document: doc }: { document: LegalDocument }
             Versión beta
           </div>
           <h1
-            className={`mt-3 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem] ${
+            className={`mt-3 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.015em] sm:text-[2.5rem] ${
               isLight ? "text-slate-900" : "text-white"
             }`}
           >

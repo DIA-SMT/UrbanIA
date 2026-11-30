@@ -104,7 +104,7 @@ export function ContributionForm() {
           <UserRound className="h-3.5 w-3.5" />
           Registro ciudadano
         </div>
-        <h1 className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem] ${isLight ? "text-slate-900" : "text-white"}`}>
+        <h1 className={`mt-4 font-display text-[2.25rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem] ${isLight ? "text-slate-900" : "text-white"}`}>
           Deja tu aporte para mejorar la ciudad
         </h1>
         <p className={`mt-4 max-w-2xl text-sm leading-7 ${isLight ? "text-slate-600" : "text-slate-400"}`}>

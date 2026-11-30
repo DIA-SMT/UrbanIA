@@ -45,7 +45,7 @@ export default async function ForoPage({ searchParams }: PageProps) {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">Deliberación interna</p>
-          <h1 className="mt-2 text-3xl font-black tracking-[-0.035em] text-slate-950 dark:text-white">Foro de debates</h1>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.015em] text-slate-950 dark:text-white">Foro de debates</h1>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Preguntas urbanas concretas para debatir con postura entre equipos, antes de decidir.
           </p>

@@ -47,7 +47,7 @@ export function ReformsBoard({
                 <Factory className="h-4 w-4" />
                 Fábrica de Normas
               </div>
-              <h1 className="max-w-3xl text-3xl font-black leading-tight text-white md:text-4xl">Códigos nuevos en construcción</h1>
+              <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-4xl">Códigos nuevos en construcción</h1>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
                 El código de planeamiento nuevo se redacta norma por norma, consultando el CPU 2014: cada artículo se ancla al texto viejo, la IA detecta conflictos y el equipo redacta la versión final.
               </p>

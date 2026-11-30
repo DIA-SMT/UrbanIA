@@ -97,7 +97,7 @@ export function NormsBoard({
                   </span>
                 )}
               </div>
-              <h1 className="mt-2 max-w-3xl text-3xl font-black leading-tight text-white md:text-4xl">{reform.title}</h1>
+              <h1 className="mt-2 max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-4xl">{reform.title}</h1>
               {reform.description ? <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">{reform.description}</p> : null}
             </div>
             <div className="flex flex-wrap items-center gap-2">

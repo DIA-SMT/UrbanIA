@@ -94,7 +94,7 @@ export function HearingsBoard({
                 <Brain className="h-4 w-4" />
                 Memoria Pública Urbana
               </div>
-              <h1 className="max-w-3xl text-3xl font-black leading-tight text-white md:text-4xl">Audiencias Públicas</h1>
+              <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-4xl">Audiencias Públicas</h1>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
                 Registro y consulta de las audiencias sobre el código nuevo: cada una queda persistida, con su cruce contra las mininormas de la Fábrica de Normas y su análisis. La IA orienta; el equipo valida.
               </p>

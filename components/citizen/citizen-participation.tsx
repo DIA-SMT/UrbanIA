@@ -342,7 +342,7 @@ export function CitizenParticipation() {
               <Users className="h-4 w-4" />
               Ciudadania activa
             </div>
-            <h1 className="max-w-3xl text-3xl font-black leading-tight text-white md:text-5xl">Participacion ciudadana</h1>
+            <h1 className="max-w-3xl text-3xl font-extrabold leading-tight text-white md:text-5xl">Participacion ciudadana</h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
               Espacio para registrar propuestas, priorizar ideas, reunir comentarios y alimentar decisiones urbanas con trazabilidad publica.
             </p>

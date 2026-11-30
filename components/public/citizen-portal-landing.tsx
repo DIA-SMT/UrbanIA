@@ -138,7 +138,7 @@ export function CitizenPortalLanding({ chapterCount, articleCount, hasSession }:
             Direccion de Inteligencia Artificial
           </div>
 
-          <h1 className="mt-7 font-display tracking-[-0.03em]">
+          <h1 className="mt-7 font-display tracking-[-0.015em]">
             <span className={`block text-[2.5rem] font-extrabold leading-[1] sm:text-[3.25rem] ${isLight ? "text-slate-900" : "text-white"}`}>
               Visualizador del
             </span>

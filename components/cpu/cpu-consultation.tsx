@@ -23,7 +23,7 @@ export function CpuConsultation({ data }: { data: NormativeExplorerData }) {
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
             <p className="eyebrow">Asistente normativo</p>
-            <h1 className="mt-2 text-3xl font-black tracking-[-0.035em] text-slate-950 dark:text-white md:text-4xl">
+            <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.015em] text-slate-950 dark:text-white md:text-4xl">
               Consulta al Código de Planeamiento Urbano
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-500 dark:text-slate-400">

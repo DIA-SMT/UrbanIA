@@ -330,7 +330,7 @@ export function NormEditor({
           <ArrowLeft className="h-3.5 w-3.5" />
           {reform.code} · {reform.title}
         </Link>
-        <h1 className="mt-2 text-3xl font-black tracking-[-0.03em] text-white">
+        <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.015em] text-white">
           {norm || normId ? (articleNumber ? `Artículo ${articleNumber} — ` : "") + (title.trim() || "Norma sin título") : "Nueva norma"}
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">

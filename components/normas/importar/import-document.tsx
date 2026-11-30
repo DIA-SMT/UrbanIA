@@ -345,7 +345,7 @@ export function ImportDocument({
       </Link>
 
       <div>
-        <h1 className="text-3xl font-black leading-tight text-white">Importar un documento</h1>
+        <h1 className="text-3xl font-extrabold leading-tight text-white">Importar un documento</h1>
         <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-400">
           Subí el PDF que aportó una agrupación, colegio, universidad u ONG. Migue lo lee y propone qué normas contiene; vos revisás y decidís antes de que se cree nada.
         </p>

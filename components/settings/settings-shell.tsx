@@ -23,7 +23,7 @@ export function SettingsShell({ children }: { children: React.ReactNode }) {
     <div>
       <div className="mb-5">
         <p className="eyebrow">Administración del sistema</p>
-        <h1 className="mt-2 text-3xl font-black tracking-[-0.035em] text-slate-950 dark:text-white">Configuración</h1>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.015em] text-slate-950 dark:text-white">Configuración</h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Usuarios, roles, permisos y auditoría de UrbanIA. Las identidades pertenecen a Cidituc; acá se administra qué puede hacer cada cuenta.
         </p>

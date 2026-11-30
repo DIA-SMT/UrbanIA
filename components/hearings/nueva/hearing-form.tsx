@@ -66,7 +66,7 @@ export function HearingForm({
         <Radio className="h-4 w-4" />
         Nueva audiencia · Paso 1 de 2
       </div>
-      <h1 className="text-3xl font-black leading-tight text-white">Ficha de la audiencia</h1>
+      <h1 className="text-3xl font-extrabold leading-tight text-white">Ficha de la audiencia</h1>
       <p className="mt-3 text-sm leading-7 text-slate-300">
         Registrá los datos de la audiencia. Después iniciás el dictado en vivo y Migue cruza el debate contra las mininormas del código nuevo elegido. Los cruces son sugerencias para el equipo; no deciden nada.
       </p>

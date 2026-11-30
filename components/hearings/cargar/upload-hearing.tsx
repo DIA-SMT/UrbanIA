@@ -152,7 +152,7 @@ export function UploadHearing({
           {processingError ? (
             <>
               <TriangleAlert className="mx-auto h-8 w-8 text-amber-300" />
-              <h1 className="mt-4 text-2xl font-black text-white">No se pudo procesar la audiencia</h1>
+              <h1 className="mt-4 text-2xl font-extrabold text-white">No se pudo procesar la audiencia</h1>
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-amber-100/90">{processingError}</p>
               <p className="mx-auto mt-2 max-w-md text-xs leading-6 text-slate-500">
                 La audiencia quedó creada: desde su detalle podés ver el motivo y volver a lanzar el procesamiento.
@@ -175,7 +175,7 @@ export function UploadHearing({
           ) : (
             <>
               <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#0166ff]" />
-              <h1 className="mt-4 text-2xl font-black text-white">Procesando la audiencia…</h1>
+              <h1 className="mt-4 text-2xl font-extrabold text-white">Procesando la audiencia…</h1>
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-400">
                 Se está bajando y transcribiendo el audio, y cruzando el debate contra las mininormas del código nuevo. Puede demorar según la duración. Podés cerrar esta pantalla: la audiencia aparece en el registro cuando termina.
               </p>
@@ -197,7 +197,7 @@ export function UploadHearing({
           <Upload className="h-4 w-4" />
           Cargar audiencia
         </div>
-        <h1 className="text-3xl font-black leading-tight text-white">Registrar una audiencia grabada</h1>
+        <h1 className="text-3xl font-extrabold leading-tight text-white">Registrar una audiencia grabada</h1>
         <p className="mt-3 text-sm leading-7 text-slate-300">
           Registrá una audiencia ya ocurrida y corré el mismo cruce contra las mininormas del código nuevo, en lote. Los cruces son sugerencias para el equipo; la transcripción original no se altera.
         </p>
