@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { DM_Sans, Outfit } from "next/font/google";
 import { LegalDisclaimer } from "@/components/public/legal-disclaimer";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
+// Misma tipografia que Applaza: DM Sans para el cuerpo y Outfit para los titulos.
+const dmSans = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-dm-sans" });
+const outfit = Outfit({ subsets: ["latin"], display: "swap", variable: "--font-outfit" });
 
 export const metadata: Metadata = {
   title: "UrbanIA | Deliberacion urbana",
@@ -15,7 +16,7 @@ const themeInitializer = `(function(){try{var t=localStorage.getItem("urbania-th
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${dmSans.variable} ${outfit.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializer }} />
       </head>
