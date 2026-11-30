@@ -4,7 +4,25 @@ import Image from "next/image";
  * Marca del sistema interno: logo oficial de la Municipalidad SMT (AGENTS.md) y
  * el nombre del producto, con la tipografia y los acentos de Applaza.
  */
-export function Brand() {
+export function Brand({ compact = false }: { compact?: boolean }) {
+  // Compacta: logo y nombre solos, para el encabezado del telefono, donde la
+  // marca completa no entra junto a los botones de navegacion.
+  if (compact) {
+    return (
+      <div className="flex items-center gap-2">
+        <Image
+          src="/brand/logo-municipalidad-smt.png"
+          alt="Municipalidad de San Miguel de Tucuman"
+          width={36}
+          height={36}
+          priority
+          className="h-9 w-9 shrink-0 object-contain"
+        />
+        <span className="font-display text-lg font-bold leading-none tracking-[-0.015em] text-slate-950 dark:text-white">UrbanIA</span>
+      </div>
+    );
+  }
+
   return (
     <div className="flex items-center gap-3">
       <div className="grid h-11 w-11 shrink-0 place-items-center">

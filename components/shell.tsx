@@ -135,7 +135,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3.5 shadow-[0_1px_0_rgba(9,35,76,0.03)] backdrop-blur-xl dark:border-white/10 dark:bg-[#05162f]/85 md:px-6">
             <div className="mx-auto flex max-w-[1600px] items-center gap-3">
               <button onClick={() => setMobileOpen(true)} className="icon-button lg:hidden" aria-label="Abrir navegacion"><Menu className="h-5 w-5" /></button>
-              <div className="lg:hidden"><Brand /></div>
+              <div className="min-w-0 lg:hidden"><Brand compact /></div>
               <div className="flex items-center gap-2">
                 <button onClick={goBack} className="icon-button" aria-label="Volver" title="Volver"><ArrowLeft className="h-4 w-4" /></button>
                 <Link href="/" className="icon-button" aria-label="Ir al inicio" title="Inicio"><Home className="h-4 w-4" /></Link>
