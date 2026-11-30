@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, CircleHelp, LogIn, LogOut, Moon, Sun, UserRound } from "lucide-react";
 import { LegalLink } from "@/components/public/legal-dialog";
+import { cerrarSesion } from "@/lib/auth/cerrar-sesion";
 
 /**
  * Chrome y sistema visual del portal ciudadano, compartido por la landing, el
@@ -200,12 +201,8 @@ function PortalAccountMenu({ isLight }: { isLight: boolean }) {
     };
   }, [open]);
 
-  async function logout() {
-    try {
-      await fetch("/api/auth?action=logout", { method: "POST" });
-    } finally {
-      window.location.href = "/";
-    }
+  function logout() {
+    void cerrarSesion();
   }
 
   return (

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { IdentityLookupResult, IdentityProvider } from "@/lib/auth/identity/types";
-import { verifyCiditucJwt } from "@/lib/auth/identity/cidituc-jwt";
 import { getDeCidituc, motivoDeFallo } from "@/lib/auth/identity/cidituc-https";
+import { CIDITUC_API, CIDITUC_CALLBACK, CIDITUC_CONFIGURADO, CIDITUC_LOGIN } from "@/lib/auth/cidituc/config";
 
 const flagSchema = z.union([z.boolean(), z.number(), z.string()]).nullish();
 
@@ -78,11 +78,11 @@ export const ciditucProvider: IdentityProvider = {
   id: "cidituc",
 
   isEnabled() {
-    return process.env.CIDITUC_ENABLED === "true";
+    return CIDITUC_CONFIGURADO;
   },
 
   async validateToken(rawToken: string): Promise<IdentityLookupResult> {
-    if (!this.isEnabled() || !process.env.CIDITUC_API_URL) {
+    if (!this.isEnabled()) {
       return { ok: false, error: "NOT_CONFIGURED" };
     }
 
@@ -91,18 +91,12 @@ export const ciditucProvider: IdentityProvider = {
       return { ok: false, error: "INVALID_TOKEN" };
     }
 
-    // Primero la firma, que se verifica sin red: un token falso se descarta acá
-    // mismo y nunca llega al backend. Si no hay secreto configurado, la
-    // verificación queda como estaba (la hace el backend).
-    const verificacion = await verifyCiditucJwt(token);
-    if (verificacion.status === "INVALID") {
-      console.error("Token de Cidituc rechazado localmente:", verificacion.reason);
-      return { ok: false, error: "INVALID_TOKEN" };
-    }
-    const verifiedCiditucId = verificacion.status === "VALID" ? verificacion.claims.id : undefined;
-
+    // La validación ES la consulta a authStatus. UrbanIA no pide ni guarda la
+    // clave HS256 con la que Cidituc firma los tokens: tenerla permitiría
+    // fabricar tokens válidos para cualquier persona de cualquier app
+    // municipal (estándar DIA 03, §2.2).
     try {
-      const apiUrl = process.env.CIDITUC_API_URL.replace(/\/$/, "");
+      const apiUrl = CIDITUC_API;
       const response = await getDeCidituc(`${apiUrl}/usuarios/authStatus`, token, 10_000);
 
       if (response.status === 401 || response.status === 403) {
@@ -116,7 +110,7 @@ export const ciditucProvider: IdentityProvider = {
           `Cidituc respondio ${response.status} en ${new URL(apiUrl).host}/usuarios/authStatus. ` +
             "Si es 404, CIDITUC_API_URL apunta a un host que no sirve ese endpoint."
         );
-        return { ok: false, error: "UNAVAILABLE", verifiedCiditucId };
+        return { ok: false, error: "UNAVAILABLE" };
       }
 
       let cuerpo: unknown;
@@ -124,7 +118,7 @@ export const ciditucProvider: IdentityProvider = {
         cuerpo = JSON.parse(response.body);
       } catch {
         console.error("Cidituc respondio 2xx con algo que no es JSON.");
-        return { ok: false, error: "UNAVAILABLE", verifiedCiditucId };
+        return { ok: false, error: "UNAVAILABLE" };
       }
 
       const parsed = personaSchema.safeParse(desenvolverPersona(cuerpo));
@@ -135,7 +129,7 @@ export const ciditucProvider: IdentityProvider = {
           "Respuesta inesperada de Cidituc. Campos con problema:",
           Object.keys(parsed.error.flatten().fieldErrors).join(", ") || "(forma general)"
         );
-        return { ok: false, error: "UNAVAILABLE", verifiedCiditucId };
+        return { ok: false, error: "UNAVAILABLE" };
       }
 
       const user = parsed.data;
@@ -157,7 +151,7 @@ export const ciditucProvider: IdentityProvider = {
         console.error(
           `Cidituc devolvio un documento_persona de ${cuil.length} digitos; se esperaba un CUIL de 11.`
         );
-        return { ok: false, error: "UNAVAILABLE", verifiedCiditucId };
+        return { ok: false, error: "UNAVAILABLE" };
       }
 
       return {
@@ -179,13 +173,13 @@ export const ciditucProvider: IdentityProvider = {
       // motivo para poder distinguirlo de una URL mal escrita.
       const host = (() => {
         try {
-          return new URL(process.env.CIDITUC_API_URL ?? "").host;
+          return new URL(CIDITUC_API).host;
         } catch {
-          return process.env.CIDITUC_API_URL ?? "(sin CIDITUC_API_URL)";
+          return CIDITUC_API || "(sin CIDITUC_API_URL)";
         }
       })();
       console.error(`No se pudo conectar con Cidituc en ${host}: ${motivoDeFallo(error)}`);
-      return { ok: false, error: "UNAVAILABLE", verifiedCiditucId };
+      return { ok: false, error: "UNAVAILABLE" };
     }
   }
 };
@@ -200,8 +194,8 @@ export const ciditucProvider: IdentityProvider = {
 export function ciditucIntegrationStatus() {
   return {
     enabled: ciditucProvider.isEnabled(),
-    derivadorUrlConfigured: Boolean(process.env.CIDITUC_DERIVADOR_URL),
-    apiUrlConfigured: Boolean(process.env.CIDITUC_API_URL),
-    callbackUrlConfigured: Boolean(process.env.CIDITUC_CALLBACK_URL)
+    loginUrlConfigured: Boolean(CIDITUC_LOGIN),
+    apiUrlConfigured: Boolean(CIDITUC_API),
+    callbackUrlConfigured: Boolean(CIDITUC_CALLBACK)
   };
 }

@@ -2,32 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { LegalLink } from "@/components/public/legal-dialog";
 import { ArrowLeft, Fingerprint, ShieldCheck } from "lucide-react";
+import { destinoSeguro } from "@/lib/auth/cidituc/destino";
+import { reintentoLimpia, textoDeError } from "@/lib/auth/cidituc/errores";
 
 type LoginPageProps = {
   initialError?: string;
+  /** A dónde volver después de ingresar (`?volverA=`). Se sanea acá. */
+  volverA?: string;
   ciditucEnabled: boolean;
 };
 
-const errorMessages: Record<string, string> = {
-  blocked: "Tu cuenta de UrbanIA no tiene acceso habilitado. Comunicate con la administración.",
-  cidituc_unavailable: "Cidituc no está disponible o la integración no está configurada.",
-  cidituc_invalid: "Cidituc no pudo validar la sesión. Volvé a intentarlo.",
-  cidituc_inactive: "Tu cuenta de Cidituc no está validada o se encuentra deshabilitada.",
-  // Tres causas distintas, tres mensajes. Antes las tres decían "venció o no
-  // coincide", y con eso no se podía saber si el problema era del navegador o de
-  // Cidituc: alguien que fallaba SIEMPRE en el primer intento y entraba en el
-  // segundo no tenía forma de averiguar por qué.
-  cidituc_state: "La solicitud de acceso venció o no coincide. Iniciá el proceso nuevamente.",
-  cidituc_state_missing:
-    "Cidituc no nos devolvió el identificador de la solicitud. Volvé a intentarlo; si se repite, avisá al equipo administrador.",
-  cidituc_state_expired:
-    "Pasaron más de 10 minutos desde que iniciaste el acceso, o el navegador descartó la solicitud. Iniciá el proceso nuevamente.",
-  cidituc_conflict: "Los datos de Cidituc coinciden con más de una cuenta de UrbanIA. Comunicate con la administración.",
-  cidituc_session_failed: "Validamos tu identidad, pero no pudimos crear la sesión de UrbanIA. Intentá nuevamente."
-};
+/**
+ * El enlace del botón. Después de un token que no sirvió, el reintento pide
+ * `limpiar=1` para que Ciudad Digital borre el token guardado en el navegador:
+ * si no, lo vuelve a mandar sin pedir la contraseña (ver lib/auth/cidituc/errores.ts).
+ */
+function enlaceDeInicio(error: string | undefined, volverA: string | undefined) {
+  const parametros = new URLSearchParams();
+  const destino = destinoSeguro(volverA);
+  if (destino) parametros.set("volverA", destino);
+  if (reintentoLimpia(error)) parametros.set("limpiar", "1");
+  const query = parametros.toString();
+  return query ? `/auth/cidituc/inicio?${query}` : "/auth/cidituc/inicio";
+}
 
-export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
-  const errorMessage = initialError ? errorMessages[initialError] ?? "No pudimos completar el acceso. Intentá nuevamente." : null;
+export function LoginPage({ initialError, volverA, ciditucEnabled }: LoginPageProps) {
+  const errorMessage = initialError ? textoDeError(initialError) ?? "No pudimos completar el acceso. Intentá nuevamente." : null;
 
   return (
     <main className="min-h-screen bg-[#eff7fb] px-4 py-6 text-slate-950">
@@ -85,13 +85,12 @@ export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
           ) : null}
 
           {ciditucEnabled ? (
-            // Navegacion REAL del navegador, no <Link>: el endpoint responde un
-            // redirect al Derivador de Cidituc, que es otro dominio. Con routing
-            // del lado del cliente el redirect no se sigue y el login no arranca.
-            // La regla lo marca desde que /api/auth es un catch-all y la confunde
-            // con una pagina; es un endpoint.
+            // Navegacion REAL del navegador, no <Link>: la ruta responde un
+            // redirect al login de Ciudad Digital, que es otro dominio. Con
+            // routing del lado del cliente el redirect no se sigue y el login no
+            // arranca.
             // eslint-disable-next-line @next/next/no-html-link-for-pages
-            <a href="/api/auth?action=cidituc-start" className="urban-button mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0284c7] px-5 text-sm font-black text-white shadow-[0_12px_28px_rgba(2,132,199,0.22)] hover:bg-[#0369a1]">
+            <a href={enlaceDeInicio(initialError, volverA)} className="urban-button mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0284c7] px-5 text-sm font-black text-white shadow-[0_12px_28px_rgba(2,132,199,0.22)] hover:bg-[#0369a1]">
               <Fingerprint className="h-4 w-4" />
               Ingresar con Cidituc
             </a>
@@ -102,16 +101,9 @@ export function LoginPage({ initialError, ciditucEnabled }: LoginPageProps) {
           )}
 
           {/*
-            Salida para quien NO tiene cuenta de Ciudad Digital.
-            Hasta ahora el flujo moria acá: el Derivador al que mandamos a la
-            gente tiene el boton "Registrarse" COMENTADO y no expone la ruta de
-            registro, asi que alguien sin cuenta llegaba a un formulario de
-            ingreso sin ninguna salida. Con el portal cerrado detras de Cidituc
-            eso deja afuera a cualquier vecino nuevo.
-            El registro existe y funciona, pero en la OTRA aplicacion
-            (ciudaddigital.smt.gob.ar), y nada lo enlazaba desde acá.
-            Lo correcto seria que el boton vuelva en el Derivador; esto es lo que
-            se puede resolver desde este repositorio mientras tanto.
+            Salida para quien NO tiene cuenta de Ciudad Digital: el registro vive
+            en ciudaddigital.smt.gob.ar y se enlaza directo, para que un vecino
+            nuevo no quede frente a un formulario de ingreso sin salida.
           */}
           <p className="mt-5 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs leading-5 text-slate-600">
             ¿Todavía no tenés cuenta de Ciudadano Digital?{" "}

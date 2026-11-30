@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { LoginPage } from "@/components/auth/login-page";
 import { canViewInternal, getSessionUser } from "@/lib/auth/api";
+import { destinoSeguro } from "@/lib/auth/cidituc/destino";
 import { ciditucProvider } from "@/lib/auth/identity/cidituc";
 
 export const metadata = {
@@ -11,7 +12,7 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 type IngresarPageProps = {
-  searchParams?: Promise<{ error?: string }>;
+  searchParams?: Promise<{ error?: string; volverA?: string }>;
 };
 
 export default async function IngresarPage({ searchParams }: IngresarPageProps) {
@@ -31,8 +32,8 @@ export default async function IngresarPage({ searchParams }: IngresarPageProps) 
    */
   if (!params?.error) {
     const session = await getSessionUser();
-    if (session) redirect(canViewInternal(session) ? "/admin" : "/");
+    if (session) redirect(destinoSeguro(params?.volverA) ?? (canViewInternal(session) ? "/admin" : "/"));
   }
 
-  return <LoginPage initialError={params?.error} ciditucEnabled={ciditucProvider.isEnabled()} />;
+  return <LoginPage initialError={params?.error} volverA={params?.volverA} ciditucEnabled={ciditucProvider.isEnabled()} />;
 }

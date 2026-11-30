@@ -14,13 +14,16 @@ export const dynamic = "force-dynamic";
  * La autenticación local por correo y contraseña fue retirada: Cidituc es el
  * único proveedor de identidad y el callback aprovisiona la cuenta de UrbanIA.
  *
- * Es un catch-all OPCIONAL por el callback de Cidituc. La URL que el Derivador
- * tiene registrada del lado de Cidituc es /auth/cidituc/callback y NO se puede
- * cambiar sin coordinar con ellos, pero tampoco merecia una funcion serverless
- * propia para siete lineas que llaman al mismo handler que ya vive aca. Ahora
- * next.config.ts la reescribe a /api/auth/cidituc-callback: se reescribe a un
- * SEGMENTO y no a `?action=` porque el query inyectado en un rewrite no le llega
- * al handler (probado en dev), mientras que el segmento si, por params.
+ * Es un catch-all OPCIONAL por el ingreso con Cidituc. Las URLs públicas son
+ * /auth/cidituc/inicio y /auth/cidituc/callback, con la misma forma que las del
+ * resto de las apps municipales (estándar DIA 03): la del callback es la que
+ * tiene escrita el login de Ciudad Digital y NO se puede cambiar sin coordinar
+ * con ellos. Ninguna merece una funcion serverless propia, asi que
+ * next.config.ts las reescribe a /api/auth/cidituc-inicio y
+ * /api/auth/cidituc-callback: a un SEGMENTO y no a `?action=` porque el query
+ * inyectado en un rewrite no le llega al handler (probado en dev), mientras que
+ * el segmento si, por params. El query original (`volverA`, `limpiar`, `auth`,
+ * `state`) se conserva.
  */
 type Segments = { params: Promise<{ segments?: string[] }> };
 
@@ -38,15 +41,16 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request, { params }: Segments) {
-  // El callback llega por segmento (viene reescrito de /auth/cidituc/callback);
-  // el resto de las operaciones, por `?action=`.
-  if ((await params).segments?.[0] === "cidituc-callback") {
-    return handleCiditucCallback(request);
-  }
+  // El ingreso llega por segmento (viene reescrito de /auth/cidituc/*); el
+  // resto de las operaciones, por `?action=`.
+  const segmento = (await params).segments?.[0];
+  if (segmento === "cidituc-inicio") return handleCiditucStart(request);
+  if (segmento === "cidituc-callback") return handleCiditucCallback(request);
 
   switch (accion(request)) {
     case "me":
       return handleMe();
+    // Compatibilidad: el botón viejo apuntaba acá.
     case "cidituc-start":
       return handleCiditucStart(request);
     case "cidituc-callback":

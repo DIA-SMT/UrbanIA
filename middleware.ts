@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { rutaDeIngreso } from "@/lib/auth/cidituc/destino";
 import { readSessionToken, sessionCookieName } from "@/lib/auth/session";
 
 export async function middleware(request: NextRequest) {
@@ -32,7 +33,10 @@ export async function middleware(request: NextRequest) {
     );
   }
 
-  return NextResponse.redirect(new URL("/ingresar", request.url));
+  // Con `volverA`, después de pasar por Cidituc la persona vuelve a la página
+  // que quería abrir y no al inicio.
+  const { pathname, search } = request.nextUrl;
+  return NextResponse.redirect(new URL(rutaDeIngreso(pathname + search), request.url));
 }
 
 /*

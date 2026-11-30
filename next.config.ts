@@ -99,12 +99,14 @@ const nextConfig: NextConfig = {
         // sigue llamando /api/map?action=... y ese action viaja en la request.
         { source: "/api/map", destination: "/api/normativa" },
         /*
-         * El callback de Cidituc. Su handler YA estaba expuesto en /api/auth, asi
-         * que su route.ts era una segunda puerta al mismo codigo. Se reescribe en
-         * vez de cambiar CIDITUC_CALLBACK_URL: la URL que el Derivador tiene
-         * registrada del lado de Cidituc sigue siendo exactamente la misma.
-         * Destino con SEGMENTO y no con `?action=` a proposito (ver arriba).
+         * El ingreso con Cidituc. Las URLs públicas tienen la forma de las demás
+         * apps municipales (/auth/cidituc/inicio y /auth/cidituc/callback, como
+         * El Sanmiguelino); la del callback es la que tiene escrita el login de
+         * Ciudad Digital para UrbanIA. Sus handlers viven en /api/auth para no
+         * sumar funciones serverless. Destino con SEGMENTO y no con `?action=` a
+         * proposito (ver arriba).
          */
+        { source: "/auth/cidituc/inicio", destination: "/api/auth/cidituc-inicio" },
         { source: "/auth/cidituc/callback", destination: "/api/auth/cidituc-callback" }
       ],
       fallback: []
@@ -122,7 +124,7 @@ const nextConfig: NextConfig = {
        * seguia sirviendo la aplicacion COMPLETA, sin redirigir. Eso rompia el
        * ingreso de una forma que no se arregla reintentando: quien entraba por
        * el dominio viejo --un favorito, un link de WhatsApp, el autocompletado--
-       * dejaba la cookie del state en vercel.app, el Derivador lo devolvia a
+       * dejaba la cookie del state en vercel.app, Cidituc lo devolvia a
        * urbania.smt.gob.ar, y la cookie no viaja entre dominios distintos.
        * Resultado: "la solicitud de acceso vencio o no coincide", siempre.
        *
